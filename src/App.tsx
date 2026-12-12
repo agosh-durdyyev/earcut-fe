@@ -1,23 +1,29 @@
 import type React from "react";
 import VoiceWave from "./VoiceWave";
 import LiquidPointer from "./LiquidPointer";
+import cinematic from "./assets/looks/cinematic.webp";
+import dark from "./assets/looks/dark.webp";
+import dreamy from "./assets/looks/dreamy.webp";
+import hype from "./assets/looks/hype.webp";
+import raw from "./assets/looks/raw.webp";
+import retro from "./assets/looks/retro.webp";
 
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 
 const steps = [
-  { n: "01", title: "Add your song", body: "Upload the file or paste a YouTube or SoundCloud link. Earcut finds the tempo, the beat and the 15 seconds most likely to stop a stranger." },
+  { n: "01", title: "Add your song", body: "Upload a file or paste a YouTube or SoundCloud link. Earcut reads the tempo and beat and picks a section to cut around." },
   { n: "02", title: "Pick a look", body: "Cinematic, hype, dreamy, raw, retro or dark. Or let Earcut read the song and choose the type, the colour grade and the pace for you." },
-  { n: "03", title: "Get finished videos", body: "Lyrics on screen, footage cut on the beat, an opening line written to stop the scroll. In English and Romanian." },
+  { n: "03", title: "Get video drafts", body: "Review short videos with on-screen lyrics, footage cut to the beat, and opening lines you can rewrite." },
   { n: "04", title: "Edit and post", body: "Move the hook, drag the cuts, swap a clip, rewrite a line. Download the MP4s or put them on the calendar." },
 ];
 
-const looks: { name: string; line: string; bg: string; sample: string; type: React.CSSProperties }[] = [
-  { name: "Cinematic", line: "Slow cuts, film grain, an elegant serif", bg: "linear-gradient(160deg,#1b1a17,#5a4a35 55%,#c9a46a)", sample: "out now", type: { fontFamily: "Georgia, serif", fontStyle: "italic" } },
-  { name: "Hype", line: "Cuts on every other beat, flashes, huge words", bg: "linear-gradient(160deg,#1a0b2e,#e3236b 55%,#ffcf3a)", sample: "OUT NOW", type: { fontWeight: 900, letterSpacing: "-0.02em" } },
-  { name: "Dreamy", line: "Soft glow, lyrics word by word", bg: "linear-gradient(160deg,#2c2440,#b28fd6 55%,#ffd9ec)", sample: "out now", type: { fontFamily: "Georgia, serif", fontStyle: "italic" } },
-  { name: "Raw", line: "Phone-shot feel with native captions", bg: "linear-gradient(160deg,#202020,#4f5b4a 55%,#a9b59c)", sample: "out now", type: { fontWeight: 800 } },
-  { name: "Retro", line: "Scanlines, marker type, zoom hits", bg: "linear-gradient(160deg,#25122b,#e0673b 55%,#38c9c0)", sample: "Out now!", type: { fontFamily: "'Comic Sans MS', cursive", fontWeight: 700 } },
-  { name: "Dark", line: "Black and white, hard flashes, poster type", bg: "linear-gradient(160deg,#050505,#3a3a3a 55%,#bdbdbd)", sample: "OUT NOW", type: { fontWeight: 900 } },
+const looks: { name: string; line: string; image: string; position?: string; sample: string; type: React.CSSProperties }[] = [
+  { name: "Cinematic", line: "Slow cuts, film grain, an elegant serif", image: cinematic, sample: "out now", type: { fontFamily: "Georgia, serif", fontStyle: "italic" } },
+  { name: "Hype", line: "Cuts on every other beat, flashes, huge words", image: hype, sample: "OUT NOW", type: { fontWeight: 900, letterSpacing: "-0.02em" } },
+  { name: "Dreamy", line: "Soft glow, lyrics word by word", image: dreamy, position: "center 40%", sample: "out now", type: { fontFamily: "Georgia, serif", fontStyle: "italic" } },
+  { name: "Raw", line: "Phone-shot feel with native captions", image: raw, position: "25% center", sample: "out now", type: { fontWeight: 800 } },
+  { name: "Retro", line: "Scanlines, marker type, zoom hits", image: retro, position: "center 43%", sample: "Out now!", type: { fontFamily: "'Comic Sans MS', cursive", fontWeight: 700 } },
+  { name: "Dark", line: "Black and white, hard flashes, poster type", image: dark, sample: "OUT NOW", type: { fontWeight: 900 } },
 ];
 
 // Hero reels: each one shows a different look (type, grade, motion). Artists are fictional.
@@ -99,20 +105,19 @@ export default function App() {
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
         <div>
           <h1 className="rise text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl" style={{ animationDelay: "80ms" }}>
-            Your song in.<br />
-            Videos people <span className="text-hot">stop for</span> out.
+            Short videos built around <span className="text-hot">your song.</span>
           </h1>
           <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-paper/70" style={{ animationDelay: "160ms" }}>
-            Add a song and Earcut makes the short videos: lyrics on screen, footage cut to the beat and an opening line
-            written to stop the scroll. Change anything you like, then post to TikTok, Reels and Shorts.
+            Earcut picks a section of your track, cuts footage to the beat, and puts your lyrics on screen. Edit the shots,
+            timing, and text, then export for TikTok, Reels, or Shorts.
           </p>
           <div className="rise mt-9 flex flex-wrap items-center gap-4" style={{ animationDelay: "240ms" }}>
             <a href={STUDIO_URL} className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-hot/70 transition hover:-translate-y-0.5">
-              Drop your song →
+              Add a song →
             </a>
             <a href="#how" className="font-medium text-paper/70 hover:text-paper">See how it works</a>
           </div>
-          <p className="mt-6 text-sm text-paper/45">Made for artists and their teams, in English and Romanian.</p>
+          <p className="mt-6 text-sm text-paper/60">Start with an audio file, the music video or a SoundCloud link.</p>
         </div>
 
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
@@ -149,7 +154,10 @@ export default function App() {
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
           {looks.map((l) => (
             <div key={l.name} className="overflow-hidden rounded-2xl border border-white/10">
-              <div className="flex h-36 items-end p-4" style={{ background: l.bg }}><span className="text-3xl leading-none text-white drop-shadow" style={l.type}>{l.sample}</span></div>
+              <div className="relative flex h-36 items-end overflow-hidden bg-black p-4">
+                <img src={l.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" style={{ objectPosition: l.position }} />
+                <span className="relative text-2xl leading-none text-white drop-shadow-[0_1px_4px_#000] sm:text-3xl" style={l.type}>{l.sample}</span>
+              </div>
               <div className="bg-white/[0.03] p-4"><p className="font-bold">{l.name}</p><p className="mt-1 text-sm text-paper/55">{l.line}</p></div>
             </div>
           ))}
