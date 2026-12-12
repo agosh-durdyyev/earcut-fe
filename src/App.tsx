@@ -62,7 +62,7 @@ export default function App() {
     <div className="min-h-screen">
       {/* Nav */}
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#" className="text-2xl font-black tracking-tight">Earcut<span className="text-hot">.</span></a>
+        <a href="#" aria-label="Earcut home"><img src="/brand/logo.png" alt="Earcut" className="h-12 w-auto sm:h-16" /></a>
         <nav className="flex items-center gap-6 text-sm text-paper/70">
           <a href="#how" className="hidden hover:text-paper sm:inline">How it works</a>
           <a href="#honest" className="hidden hover:text-paper sm:inline">Honest labels</a>
@@ -85,7 +85,7 @@ export default function App() {
             cuts the videos to the beat — so your idea becomes a week of TikToks in minutes, in every market you release in.
           </p>
           <div className="rise mt-9 flex flex-wrap items-center gap-4" style={{ animationDelay: "240ms" }}>
-            <a href={STUDIO_URL} className="rounded-full bg-hot px-7 py-3.5 font-semibold text-white shadow-[0_10px_40px_-10px] shadow-hot/70 transition hover:-translate-y-0.5">
+            <a href={STUDIO_URL} className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-hot/70 transition hover:-translate-y-0.5">
               Drop your song →
             </a>
             <a href="#how" className="font-medium text-paper/70 hover:text-paper">See how it works</a>
@@ -187,7 +187,7 @@ export default function App() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-6 pb-28 text-center">
         <h2 className="text-4xl font-black tracking-tight sm:text-6xl">Your next release deserves<br />more than one video.</h2>
-        <a href={STUDIO_URL} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-white transition hover:-translate-y-0.5">Drop your song →</a>
+        <a href={STUDIO_URL} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-ink transition hover:-translate-y-0.5">Drop your song →</a>
       </section>
 
       <footer className="border-t border-white/10">
