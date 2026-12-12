@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import { FooterSignal } from "./FooterSignal";
+
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 
 const steps = [
@@ -57,21 +60,53 @@ function Phone({ fmt, hook, g, delay }: { fmt: string; hook: string; g: string; 
   );
 }
 
+function SiteNav() {
+  const menu = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function dismiss(event: PointerEvent) {
+      const current = menu.current;
+      if (current?.open && event.target instanceof Node && !current.contains(event.target)) current.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, []);
+
+  const close = () => { if (menu.current) menu.current.open = false; };
+  return (
+    <header className="sticky top-3 z-30 mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative -mb-3 flex min-h-14 items-center justify-between rounded-2xl bg-[#2b2d29]/95 px-3 shadow-[0_8px_30px_#0005] ring-1 ring-white/10 backdrop-blur-md sm:px-5">
+        <a href="/" aria-label="Earcut home" className="grid min-h-11 place-items-center rounded-lg px-1 focus-visible:outline-2 focus-visible:outline-hot">
+          <img src="/brand/logo-light.png" alt="Earcut" className="h-9 w-auto" />
+        </a>
+        <details ref={menu} className="group" onKeyDown={(event) => {
+          if (event.key === "Escape" && menu.current?.open) {
+            close();
+            menu.current.querySelector("summary")?.focus();
+          }
+        }}>
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-3 text-sm font-medium text-paper focus-visible:outline-2 focus-visible:outline-hot [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Menu</span><span className="hidden group-open:inline">Close</span>
+            <span aria-hidden="true" className="grid gap-1"><span className="h-px w-3.5 bg-current transition-transform group-open:translate-y-[2.5px] group-open:rotate-45 motion-reduce:transition-none" /><span className="h-px w-3.5 bg-current transition-transform group-open:-translate-y-[2.5px] group-open:-rotate-45 motion-reduce:transition-none" /></span>
+          </summary>
+          <nav aria-label="Main" className="absolute inset-x-0 top-[calc(100%+0.5rem)] grid gap-1 rounded-2xl bg-[#292c27] p-2 shadow-2xl ring-1 ring-white/10 sm:inset-x-auto sm:right-0 sm:w-64">
+            <a href="#how" onClick={close} className="flex min-h-11 items-center rounded-xl px-3 text-sm text-paper/85 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-hot">How it works</a>
+            <a href="#honest" onClick={close} className="flex min-h-11 items-center rounded-xl px-3 text-sm text-paper/85 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-hot">Honest labels</a>
+            <a href={STUDIO_URL} onClick={close} className="flex min-h-11 items-center justify-between rounded-xl bg-hot px-3 text-sm font-semibold text-ink hover:brightness-110 focus-visible:outline-2 focus-visible:outline-paper">Open Studio <span aria-hidden="true">↗</span></a>
+          </nav>
+        </details>
+      </div>
+    </header>
+  );
+}
+
 export default function App() {
   return (
     <div className="min-h-screen">
-      {/* Nav */}
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#" aria-label="Earcut home"><img src="/brand/logo.png" alt="Earcut" className="h-12 w-auto sm:h-16" /></a>
-        <nav className="flex items-center gap-6 text-sm text-paper/70">
-          <a href="#how" className="hidden hover:text-paper sm:inline">How it works</a>
-          <a href="#honest" className="hidden hover:text-paper sm:inline">Honest labels</a>
-          <a href={STUDIO_URL} className="rounded-full bg-paper px-4 py-2 font-semibold text-ink hover:bg-white">Open the studio</a>
-        </nav>
-      </header>
+      <SiteNav />
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-10 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
+      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
         <div>
           <p className="rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-paper/70">
             <span className="h-1.5 w-1.5 rounded-full bg-hot" /> For artists and labels
@@ -190,10 +225,24 @@ export default function App() {
         <a href={STUDIO_URL} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-ink transition hover:-translate-y-0.5">Drop your song →</a>
       </section>
 
-      <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-paper/45 sm:flex-row sm:justify-between">
-          <span>© 2026 Earcut</span>
-          <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional. AI content is labelled. · <a href="/privacy" className="underline hover:text-paper">Privacy</a> · <a href="/terms" className="underline hover:text-paper">Terms</a></span>
+      <footer className="bg-[#151714]">
+        <div className="mx-auto max-w-6xl px-6 pt-12 pb-7 sm:pt-16">
+          <div className="grid items-center gap-8 pb-9 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] md:gap-14">
+            <FooterSignal />
+            <div className="space-y-5">
+              <a href="/" aria-label="Earcut home" className="inline-block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hot"><img src="/brand/logo.png" alt="Earcut" className="h-12 w-auto" /></a>
+              <nav aria-label="Footer" className="grid max-w-sm grid-cols-2 gap-x-4 text-sm text-paper/75">
+                <a href={STUDIO_URL} className="flex min-h-11 items-center gap-2 rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">Open Studio <span aria-hidden="true">↗</span></a>
+                <a href="#how" className="flex min-h-11 items-center rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">How it works</a>
+                <a href="/privacy" className="flex min-h-11 items-center rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">Privacy</a>
+                <a href="/terms" className="flex min-h-11 items-center rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">Terms</a>
+              </nav>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2 pt-6 text-sm text-paper/60 sm:flex-row sm:justify-between">
+            <span className="shrink-0">© 2026 Earcut</span>
+            <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional. AI content is labelled.</span>
+          </div>
         </div>
       </footer>
     </div>
