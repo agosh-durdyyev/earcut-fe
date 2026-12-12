@@ -193,7 +193,7 @@ export default function App() {
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-paper/45 sm:flex-row sm:justify-between">
           <span>Earcut — built in 24 hours at HACKSTAGE 2026, Bucharest.</span>
-          <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional. AI content is labelled.</span>
+          <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional. AI content is labelled. · <a href="/privacy" className="underline hover:text-paper">Privacy</a> · <a href="/terms" className="underline hover:text-paper">Terms</a></span>
         </div>
       </footer>
     </div>
