@@ -8,6 +8,8 @@ import hype from "./assets/looks/hype.webp";
 import raw from "./assets/looks/raw.webp";
 import retro from "./assets/looks/retro.webp";
 
+import { ThemeToggle } from "./ThemeToggle";
+
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 
 const steps = [
@@ -81,15 +83,16 @@ function Phone({ t, delay }: { t: Tile; delay: number }) {
 function SiteNav() {
   return (
     <header className="sticky top-3 z-30 mx-auto max-w-6xl px-4 sm:px-6">
-      <div className="relative -mb-3 flex min-h-14 items-center justify-between rounded-2xl bg-[#2b2d29]/95 px-3 shadow-[0_8px_30px_#0005] ring-1 ring-white/10 backdrop-blur-md sm:px-5">
+      <div className="relative -mb-3 flex min-h-14 items-center justify-between rounded-2xl bg-[#2b2d29]/95 nav-bar px-3 shadow-[0_8px_30px_#0005] ring-1 ring-white/10 backdrop-blur-md sm:px-5">
         <a href="/" aria-label="Earcut home" className="grid min-h-11 place-items-center rounded-lg px-1 focus-visible:outline-2 focus-visible:outline-hot">
-          <img src="/brand/logo-light.png" alt="Earcut" className="h-9 w-auto" />
+          <img src="/brand/logo-light.png" alt="Earcut" className="logo-on-dark h-9 w-auto" /><img src="/brand/logo-dark.png" alt="" aria-hidden className="logo-on-light hidden h-9 w-auto" />
         </a>
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
           <a href="#how" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">How it works</a>
           <a href="#looks" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">Looks</a>
           <a href="#brands" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">For brands</a>
           <a href="/pitch" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">Pitch</a>
+          <ThemeToggle />
           <a href={STUDIO_URL} className="flex min-h-10 items-center rounded-xl bg-hot px-4 text-sm font-semibold text-ink hover:brightness-110 focus-visible:outline-2 focus-visible:outline-paper">Open Studio</a>
         </nav>
       </div>
