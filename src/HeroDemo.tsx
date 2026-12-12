@@ -221,7 +221,6 @@ const SCENES = [OfferScene, AnalyzeScene, CutScene, PostScene];
 
 export default function HeroDemo() {
   const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
   const Scene = SCENES[step];
   const next = () => setStep((s) => (s + 1) % STEPS.length);
 
@@ -229,10 +228,6 @@ export default function HeroDemo() {
     <div
       className="demo-app rise relative mx-auto w-full max-w-5xl"
       style={ms(320)}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
       <div className="absolute -inset-x-10 -inset-y-6 -z-10 rounded-[3rem] bg-[#74A54D]/15 blur-3xl" aria-hidden />
 
@@ -252,7 +247,7 @@ export default function HeroDemo() {
                 <span
                   key={step}
                   className="d-progress absolute inset-y-0 left-0 bg-[#74A54D]"
-                  style={{ animationDuration: `${STEP_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
+                  style={{ animationDuration: `${STEP_MS}ms` }}
                   onAnimationEnd={next}
                 />
               )}
@@ -270,12 +265,12 @@ export default function HeroDemo() {
         </div>
         <div className="flex h-[400px]">
           <Rail step={step} />
-          <div key={step} className={`min-w-0 flex-1 ${paused ? "d-paused" : ""}`} aria-live="polite">
+          <div key={step} className="min-w-0 flex-1" aria-live="polite">
             <Scene />
           </div>
         </div>
       </div>
-      <p className="mt-3 text-center text-[11px] text-white/35">Demo with fictional artists and brands. Hover to pause.</p>
+      <p className="mt-3 text-center text-[11px] text-white/35">Demo with fictional artists and brands.</p>
     </div>
   );
 }

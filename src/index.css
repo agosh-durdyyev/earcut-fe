@@ -133,7 +133,6 @@ html[data-theme="light"] .demo-app { --color-white: #ffffff; }
 .d-accept { animation: d-flash .7s ease-out 2.5s both; }
 .d-accept-a { display: block; animation: d-accept-a .35s var(--ease-io) 2.45s both; }
 .d-accept-b { animation: d-accept-b .35s var(--ease-io) 2.45s both; }
-.d-paused * { animation-play-state: paused !important; }
 
 /* Headline word swap */
 @keyframes word-in { from { transform: translateY(105%) } to { transform: none } }
