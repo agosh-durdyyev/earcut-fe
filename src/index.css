@@ -62,3 +62,17 @@ body { @apply bg-ink text-paper antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .voice-wave[data-phase] .voice-wave__letter { transition: none; }
 }
+
+/* Hero reels */
+@keyframes reel-push { from { transform: scale(1) translate(0, 0) } to { transform: scale(1.14) translate(-3%, -2%) } }
+@keyframes reel-sweep { 0% { transform: translateX(-120%) rotate(18deg) } 60%, 100% { transform: translateX(160%) rotate(18deg) } }
+@keyframes reel-fill { 0% { background-size: 0% 100%, 100% 100% } 70%, 100% { background-size: 100% 100%, 100% 100% } }
+@keyframes reel-progress { from { width: 0 } to { width: 100% } }
+@keyframes reel-spin { to { transform: rotate(360deg) } }
+.reel-scene { animation: reel-push 9s ease-in-out infinite alternate; }
+.reel-light::before { content: ""; position: absolute; inset: -20% 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent); animation: reel-sweep 4.5s ease-in-out infinite; animation-delay: inherit; }
+.reel-grain { opacity: .14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.reel-lyric { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(#fff, #fff), linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)); background-repeat: no-repeat; background-size: 0% 100%, 100% 100%; animation: reel-fill 3.2s linear infinite; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.reel-progress { animation: reel-progress 15s linear infinite; }
+.reel-disc { animation: reel-spin 3s linear infinite; border-top-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .reel-scene, .reel-light::before, .reel-lyric, .reel-progress, .reel-disc { animation: none; } .reel-lyric { background-size: 100% 100%; } }

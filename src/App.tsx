@@ -19,36 +19,54 @@ const looks: { name: string; line: string; bg: string; sample: string; type: Rea
   { name: "Dark", line: "Black and white, hard flashes, poster type", bg: "linear-gradient(160deg,#050505,#3a3a3a 55%,#bdbdbd)", sample: "OUT NOW", type: { fontWeight: 900 } },
 ];
 
-const tiles = [
-  { fmt: "POV text", hook: "pov: it's 3am and this comes on", g: "from-[#3b2b6b] to-hot" },
-  { fmt: "Reply to fan", hook: "replying to @mara: yes, this line", g: "from-[#14304a] to-[#2a7fa8]" },
-  { fmt: "Green screen", hook: "story time: why we wrote this", g: "from-[#4a3a10] to-[#e0a21a]" },
-  { fmt: "Lyric react", hook: "wait for the second line", g: "from-[#0f3a2c] to-[#1fae7a]" },
-  { fmt: "POV text", hook: "the drop at 0:42 >>>", g: "from-[#3b2b6b] to-[#c4407a]" },
-  { fmt: "Reply to fan", hook: "you asked for the chorus", g: "from-[#14304a] to-vio" },
+// Hero reels: each one shows a different look (type, grade, motion). Artists are fictional.
+type Tile = { look: string; hook: string; lyric: string; user: string; song: string; c1: string; c2: string; c3: string; font: React.CSSProperties; reply?: string; bw?: boolean; box?: boolean };
+const tiles: Tile[] = [
+  { look: "Cinematic", hook: "pov: it's 3am and this comes on", lyric: "headlights on the empty road", user: "neonharbor", song: "Lights Out", c1: "#1b1a17", c2: "#c9a46a", c3: "#5a4a35", font: { fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: "italic", fontWeight: 400 } },
+  { look: "Raw", hook: "yes, it's out. start at the bridge", lyric: "say it like you mean it", user: "mara.sings", song: "Paper Moon", c1: "#14304a", c2: "#2a7fa8", c3: "#0d1b26", font: { fontWeight: 800 }, reply: "song name pls 😭", box: true },
+  { look: "Hype", hook: "THE DROP AT 0:42", lyric: "WE DON'T SLOW DOWN", user: "vlad.wav", song: "Overdrive", c1: "#1a0b2e", c2: "#e3236b", c3: "#ffcf3a", font: { fontFamily: "'Anton', Impact, sans-serif", letterSpacing: "0.01em", fontWeight: 400 } },
+  { look: "Dreamy", hook: "this one feels like summer ending", lyric: "stay a little longer", user: "lunaria", song: "Golden Hour", c1: "#2c2440", c2: "#b28fd6", c3: "#ffd9ec", font: { fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: "italic", fontWeight: 400 } },
+  { look: "Retro", hook: "Wait for the second line!", lyric: "dancing in the kitchen", user: "the.fizz", song: "Soda Pop", c1: "#25122b", c2: "#e0673b", c3: "#38c9c0", font: { fontFamily: "'Permanent Marker', cursive", fontWeight: 400 } },
+  { look: "Dark", hook: "YOU ASKED FOR THE CHORUS", lyric: "NOTHING LEFT TO LOSE", user: "noir.collective", song: "Static", c1: "#050505", c2: "#7a7a7a", c3: "#1c1c1c", font: { fontFamily: "'Anton', Impact, sans-serif", letterSpacing: "0.02em", fontWeight: 400 }, bw: true },
 ];
 
-function Wave({ className = "" }: { className?: string }) {
-  const h = [30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75, 40, 85, 55, 30, 65, 90, 45];
-  return (
-    <div className={`wave flex items-end gap-[3px] ${className}`} aria-hidden>
-      {h.map((v, i) => (
-        <span key={i} className="w-[4px] rounded-full bg-hot" style={{ height: `${v}%`, animationDelay: `${i * 70}ms` }} />
-      ))}
-    </div>
-  );
-}
 
-function Phone({ fmt, hook, g, delay }: { fmt: string; hook: string; g: string; delay: number }) {
+function Phone({ t, delay }: { t: Tile; delay: number }) {
+  const d = `${(delay % 7) * 0.37}s`;
   return (
-    <div className="rise relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b shadow-2xl" style={{ animationDelay: `${delay}ms` }}>
-      <div className={`absolute inset-0 bg-gradient-to-b ${g}`} />
-      <div className="absolute inset-x-3 top-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-white/80">
-        <span className="truncate pr-2">{fmt}</span>
-        <span className="shrink-0 whitespace-nowrap rounded-full bg-black/35 px-1.5 py-0.5 normal-case tracking-normal">AI</span>
+    <div className="rise reel relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl" style={{ animationDelay: `${delay}ms`, filter: t.bw ? "grayscale(1) contrast(1.2)" : undefined }}>
+      {/* the "footage": drifting light over a graded base, slow push-in */}
+      <div className="reel-scene absolute -inset-6" style={{ animationDelay: `-${d}`, background: `radial-gradient(circle at 30% 30%, ${t.c2}cc, transparent 45%), radial-gradient(circle at 75% 70%, ${t.c3}bb, transparent 50%), linear-gradient(160deg, ${t.c1}, ${t.c3})` }} />
+      <div className="reel-light absolute inset-0" style={{ animationDelay: `-${d}` }} />
+      <div className="reel-grain absolute inset-0" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.6)_100%)]" />
+
+      <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between text-[9px] font-semibold text-white/85">
+        <span className="rounded-full bg-black/40 px-1.5 py-0.5 uppercase tracking-wider">{t.look}</span>
+        <span className="rounded-full bg-black/40 px-1.5 py-0.5">AI</span>
       </div>
-      <p className="absolute inset-x-3 top-1/3 text-center text-sm font-extrabold leading-tight text-white drop-shadow sm:text-base">{hook}</p>
-      <div className="absolute inset-x-3 bottom-3"><Wave className="h-5 opacity-80" /></div>
+
+      {t.reply && (
+        <div className="absolute left-2.5 right-6 top-9 flex items-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-black shadow-lg">
+          <span className="size-4 shrink-0 rounded-full bg-gradient-to-br from-hot to-[#3f7f8f]" />
+          <span className="min-w-0 leading-tight"><span className="block text-[7px] text-black/50">Reply to @late.drives</span><span className="block truncate text-[10px] font-bold">{t.reply}</span></span>
+        </div>
+      )}
+
+      <p className={`absolute left-3 right-7 text-center leading-[1.05] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] ${t.reply ? "top-[34%]" : "top-[22%]"} ${t.box ? "" : "text-[15px] sm:text-[17px]"}`} style={t.font}>
+        {t.box ? <span className="box-decoration-clone rounded-md bg-white px-1.5 py-0.5 text-[12px] font-extrabold leading-[1.7] text-black sm:text-[13px]">{t.hook}</span> : t.hook}
+      </p>
+
+      <p className={`reel-lyric absolute left-3 right-8 ${t.reply ? "top-[66%]" : "top-[58%]"} text-center text-[13px] leading-tight sm:text-[15px]`} style={{ ...t.font, animationDelay: `-${d}` }}>{t.lyric}</p>
+
+      <div className="absolute bottom-10 right-1.5 flex flex-col items-center gap-2 text-white/90" aria-hidden>
+        {[0, 1, 2].map((k) => <span key={k} className="grid size-5 place-items-center rounded-full bg-black/30"><span className="size-2 rounded-full bg-white/85" /></span>)}
+      </div>
+      <div className="absolute bottom-3.5 left-2.5 right-8 text-white">
+        <p className="truncate text-[10px] font-bold">@{t.user}</p>
+        <p className="mt-0.5 flex items-center gap-1 truncate text-[9px] text-white/75"><span className="reel-disc inline-block size-2.5 rounded-full border border-white/70" />{t.song}</p>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/20"><div className="reel-progress h-full bg-white" style={{ animationDelay: `-${d}` }} /></div>
     </div>
   );
 }
@@ -98,7 +116,7 @@ export default function App() {
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {tiles.map((t, i) => (
             <div key={i} className={i % 3 === 1 ? "translate-y-8" : ""}>
-              <Phone {...t} delay={300 + i * 90} />
+              <Phone t={t} delay={300 + i * 90} />
             </div>
           ))}
         </div>
