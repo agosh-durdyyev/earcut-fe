@@ -22,6 +22,23 @@ const useCases: { title: string; who: string; body: string; poster: string; vide
   { title: "Your own footage", who: "for artists", body: "Use clips from shows and backstage. Earcut cuts them to the beat and adds the campaign's opening line.", poster: "/hero/sunline.jpg" },
 ];
 
+// The studio is another origin with its own storage: stamp the current theme on studio links as they're followed
+// (click, middle-click, copy link), so the studio opens in the theme chosen here.
+function useStudioTheme() {
+  useEffect(() => {
+    const stamp = (e: Event) => {
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (!a || !a.href.startsWith(STUDIO_URL)) return;
+      const u = new URL(a.href);
+      u.searchParams.set("theme", document.documentElement.dataset.theme === "light" ? "light" : "dark");
+      a.href = u.toString();
+    };
+    const events = ["click", "auxclick", "contextmenu", "focusin"] as const;
+    for (const ev of events) document.addEventListener(ev, stamp, true);
+    return () => { for (const ev of events) document.removeEventListener(ev, stamp, true); };
+  }, []);
+}
+
 function SwapWord({ words }: { words: string[] }) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -58,6 +75,7 @@ function SiteNav() {
 }
 
 export default function App() {
+  useStudioTheme();
   return (
     <div className="min-h-screen">
       <LiquidPointer />
