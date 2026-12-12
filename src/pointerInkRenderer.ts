@@ -1,3 +1,5 @@
+import { liquidContours } from './liquidContours.ts';
+
 type Point = { x: number; y: number; time: number };
 type Drop = {
   x: number; y: number; radius: number; age: number; life: number;
@@ -6,15 +8,7 @@ type Drop = {
 type Rect = { x: number; y: number; width: number; height: number };
 
 const MAX_DROPS = 120;
-const MAX_PIXELS = 2_400_000;
-const STAMP_SIZE = 128;
-
-// Precomputed smoothstep alpha ramp eliminates hard pixel staircases on metaball edges.
-const ALPHA_LUT = new Uint8Array(256);
-for (let a = 0; a < 256; a++) {
-  const t = Math.max(0, Math.min(1, (a - 88) / (152 - 88)));
-  ALPHA_LUT[a] = Math.round(t * t * (3 - 2 * t) * 255);
-}
+const MAX_PIXELS = 360_000;
 
 /** Owns one decorative canvas and returns complete React Strict Mode-safe cleanup. */
 export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
@@ -35,19 +29,18 @@ export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
   let frame = 0;
   let previousTime = 0;
   let ratio = 1;
+  let displayRatio = 1;
+  let displayScale = 1;
   let sheen: CanvasGradient;
   let previousBounds: Rect | null = null;
 
-  stamp.width = stamp.height = STAMP_SIZE;
-  const half = STAMP_SIZE / 2;
-  const falloff = stampContext.createRadialGradient(half, half, 0, half, half, half);
-  falloff.addColorStop(0, 'rgba(255,255,255,1)');
-  falloff.addColorStop(.25, 'rgba(255,255,255,.92)');
-  falloff.addColorStop(.55, 'rgba(255,255,255,.55)');
-  falloff.addColorStop(.8, 'rgba(255,255,255,.18)');
+  stamp.width = stamp.height = 64;
+  const falloff = stampContext.createRadialGradient(32, 32, 0, 32, 32, 32);
+  falloff.addColorStop(0, '#fff');
+  falloff.addColorStop(.35, 'rgba(255,255,255,.9)');
   falloff.addColorStop(1, 'rgba(255,255,255,0)');
   stampContext.fillStyle = falloff;
-  stampContext.fillRect(0, 0, STAMP_SIZE, STAMP_SIZE);
+  stampContext.fillRect(0, 0, 64, 64);
 
   function supported() { return fine.matches && !motion.matches; }
   function clear() {
@@ -58,20 +51,35 @@ export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
     pressed = false;
     if (previousBounds) {
       const { x, y, width, height } = previousBounds;
-      context!.clearRect(x, y, width, height);
+      clearDisplay(previousBounds);
       fieldContext!.clearRect(x, y, width, height);
       previousBounds = null;
     }
+  }
+  function clearDisplay(bounds: Rect) {
+    // Include the native antialiasing edge when clearing the previous path.
+    const padding = Math.ceil(displayRatio * 2);
+    context!.clearRect(
+      Math.floor(bounds.x * displayScale) - padding,
+      Math.floor(bounds.y * displayScale) - padding,
+      Math.ceil(bounds.width * displayScale) + padding * 2 + 1,
+      Math.ceil(bounds.height * displayScale) + padding * 2 + 1,
+    );
   }
   function resize() {
     clear();
     canvas.hidden = !supported();
     if (!supported()) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    ratio = Math.min(dpr, Math.sqrt(MAX_PIXELS / Math.max(1, innerWidth * innerHeight)));
-    field.width = canvas.width = Math.ceil(innerWidth * ratio);
-    field.height = canvas.height = Math.ceil(innerHeight * ratio);
-    fieldContext!.imageSmoothingEnabled = true;
+    // This field supplies geometry, never display pixels. The outline is drawn
+    // as curves directly at the display resolution, without magnifying a mask.
+    ratio = Math.min(.7, Math.sqrt(MAX_PIXELS / (innerWidth * innerHeight)));
+    displayRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.ceil(innerWidth * displayRatio);
+    canvas.height = Math.ceil(innerHeight * displayRatio);
+    field.width = Math.ceil(innerWidth * ratio);
+    field.height = Math.ceil(innerHeight * ratio);
+    // Use identical axes when mapping the field onto the high-resolution canvas.
+    displayScale = displayRatio / ratio;
     sheen = context!.createLinearGradient(0, 0, canvas.width, canvas.height * .6);
     [
       [0, '#f5f8ee'], [.16, '#dde8dc'], [.23, '#7b9282'], [.27, '#ffffff'],
@@ -89,7 +97,7 @@ export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
     if (previousBounds) {
       const { x, y, width, height } = previousBounds;
       fc.clearRect(x, y, width, height);
-      context!.clearRect(x, y, width, height);
+      clearDisplay(previousBounds);
     }
     let left = field.width;
     let top = field.height;
@@ -125,18 +133,27 @@ export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
     bottom = Math.min(field.height, Math.ceil(bottom));
     if (right <= left || bottom <= top) { clear(); return; }
     previousBounds = { x: left, y: top, width: right - left, height: bottom - top };
-    // Smoothly threshold only the active bounding box of the density field.
+    // Convert the density boundary into floating-point contours. Drawing these
+    // as quadratic curves gives sharp, native antialiasing at any display scale.
     const image = fc.getImageData(left, top, right - left, bottom - top);
-    const pixels = image.data;
-    for (let i = 0; i < pixels.length; i += 4) {
-      pixels[i + 3] = ALPHA_LUT[pixels[i + 3]];
-      pixels[i] = pixels[i + 1] = pixels[i + 2] = 255;
+    const contours = liquidContours(image.data, right - left, bottom - top);
+    context!.beginPath();
+    for (const points of contours) {
+      const last = points[points.length - 1];
+      context!.moveTo((left + (last.x + points[0].x) * .5) * displayScale,
+        (top + (last.y + points[0].y) * .5) * displayScale);
+      for (let i = 0; i < points.length; i++) {
+        const point = points[i];
+        const next = points[(i + 1) % points.length];
+        context!.quadraticCurveTo((left + point.x) * displayScale,
+          (top + point.y) * displayScale,
+          (left + (point.x + next.x) * .5) * displayScale,
+          (top + (point.y + next.y) * .5) * displayScale);
+      }
+      context!.closePath();
     }
-    context!.putImageData(image, left, top);
-    context!.globalCompositeOperation = 'source-in';
     context!.fillStyle = sheen;
-    context!.fillRect(left, top, right - left, bottom - top);
-    context!.globalCompositeOperation = 'source-over';
+    context!.fill('evenodd');
     frame = requestAnimationFrame(draw);
   }
 
