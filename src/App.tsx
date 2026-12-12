@@ -1,3 +1,5 @@
+import VoiceWave from "./VoiceWave";
+
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 
 const steps = [
@@ -191,6 +193,7 @@ export default function App() {
       </section>
 
       <footer className="border-t border-white/10">
+        <VoiceWave />
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-paper/45 sm:flex-row sm:justify-between">
           <span>© 2026 Earcut</span>
           <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional. AI content is labelled. · <a href="/privacy" className="underline hover:text-paper">Privacy</a> · <a href="/terms" className="underline hover:text-paper">Terms</a></span>

@@ -16,3 +16,67 @@ body { @apply bg-ink text-paper antialiased; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
 .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .wave span, .rise { animation: none } }
+
+.voice-wave {
+  position: relative;
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #151714;
+  color: #e4ecdc;
+  user-select: none;
+  touch-action: manipulation;
+}
+.voice-wave:focus-visible { outline: 2px solid #aac598; outline-offset: -3px; }
+.voice-wave__phrase {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  width: 90%;
+  max-width: 90rem;
+  margin: auto;
+  height: 25em;
+  font: clamp(8px, 1.65cqw, 26px)/1 ui-monospace, Menlo, Consolas, monospace;
+  pointer-events: none;
+}
+.voice-wave__letter {
+  position: absolute;
+  left: var(--home-x);
+  top: var(--home-y);
+  transform: translate(-50%, -50%);
+}
+.voice-wave[data-phase="scattered"] .voice-wave__letter {
+  transform: translate(-50%, -50%) translate(var(--scatter-x), var(--scatter-y)) rotate(var(--angle));
+  transition: transform 920ms cubic-bezier(.19,.62,.23,1) var(--out-delay);
+}
+.voice-wave[data-phase="fallen"] .voice-wave__letter {
+  transform: translate(-50%, -50%) translate(var(--scatter-x), var(--drop-y)) rotate(calc(var(--angle) * 1.5));
+  transition: transform var(--fall-time) cubic-bezier(.42,.02,.78,.7);
+}
+.voice-wave[data-phase="returning"] .voice-wave__letter {
+  transform: translate(-50%, -50%) translate(0, 0) rotate(0deg);
+  transition: transform 1140ms cubic-bezier(.42,0,.18,1) var(--return-delay);
+}
+.voice-wave__cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e4ecdc;
+  border-radius: 50%;
+  background: rgb(228 236 220 / 5%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: background-color .14s, border-color .14s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .voice-wave { cursor: none; }
+  .voice-wave:active .voice-wave__cursor { background-color: rgb(228 236 220 / 16%); }
+}
+@media (hover: none) { .voice-wave__cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .voice-wave[data-phase] .voice-wave__letter,
+  .voice-wave__cursor { transition: none; }
+}
