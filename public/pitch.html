@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earcut pitch</title>
+<meta name="description" content="Earcut: short videos built around your song, and a place where brands and artists work together.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Anton&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #1d1e1b; --panel: #262823; --paper: #dbdad7; --muted: #9c9a94; --leaf: #74a54d; --leaf2: #a4ca80; --line: #ffffff1a; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--paper); font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+  .deck { position: fixed; inset: 0; }
+  .slide { position: absolute; inset: 0; display: grid; align-content: center; padding: clamp(24px, 6vw, 96px); opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+  .slide.on { opacity: 1; transform: none; pointer-events: auto; }
+  .k { font: 600 13px/1 Inter; letter-spacing: .22em; text-transform: uppercase; color: var(--leaf); }
+  h1 { font-size: clamp(44px, 8vw, 112px); line-height: .95; letter-spacing: -.04em; margin: 18px 0 0; font-weight: 900; max-width: 14ch; }
+  h2 { font-size: clamp(32px, 5vw, 68px); line-height: 1; letter-spacing: -.03em; margin: 16px 0 0; font-weight: 900; max-width: 18ch; }
+  p.lead { font-size: clamp(17px, 1.9vw, 24px); line-height: 1.5; color: #c6c5c1; max-width: 46ch; margin: 24px 0 0; }
+  .accent { color: var(--leaf); }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+  .grid { display: grid; gap: 16px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 1100px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .card b { display: block; font-size: 19px; margin-bottom: 8px; }
+  .card span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .num { font: 400 15px ui-monospace, Menlo, monospace; color: var(--leaf2); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 40px; font-size: clamp(15px, 1.6vw, 20px); }
+  .flow .step { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 12px 20px; font-weight: 600; }
+  .flow .arrow { color: var(--leaf); font-weight: 800; }
+  .big { font-family: Anton, Impact, sans-serif; font-size: clamp(64px, 12vw, 180px); line-height: .9; color: var(--leaf); letter-spacing: .01em; }
+  .row { display: flex; flex-wrap: wrap; gap: 48px; align-items: end; margin-top: 32px; }
+  .logo { height: 44px; width: auto; }
+  .cta { display: inline-block; margin-top: 36px; background: var(--leaf); color: #151a11; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 999px; font-size: 18px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+  .bar { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--leaf); transition: width .4s ease; }
+  .nav { position: fixed; right: 20px; bottom: 16px; display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
+  .nav button { min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--paper); font-size: 18px; cursor: pointer; }
+  .nav button:focus-visible, .cta:focus-visible { outline: 2px solid var(--leaf2); outline-offset: 3px; }
+  .home { position: fixed; left: 20px; top: 16px; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+</style>
+</head>
+<body>
+<a class="home" href="/" aria-label="Earcut home"><img class="logo" src="/brand/logo-light.png" alt="Earcut"></a>
+<main class="deck" aria-live="polite">
+
+  <section class="slide on" aria-label="Slide 1">
+    <div class="k">Earcut</div>
+    <h1>Short videos built around <span class="accent">your song.</span></h1>
+    <p class="lead">Add a song. Get short videos with your lyrics on screen, footage cut to the beat and an opening line, ready for TikTok, Reels and Shorts.</p>
+  </section>
+
+  <section class="slide" aria-label="Slide 2">
+    <div class="k">The problem</div>
+    <h2>A release needs dozens of short videos. <span class="serif">Nobody has time to cut them.</span></h2>
+    <div class="grid">
+      <div class="card"><b>Short video decides reach</b><span>Songs break on TikTok, Reels and Shorts, and every release needs a steady stream of clips.</span></div>
+      <div class="card"><b>Editing is slow</b><span>Each video means finding the hook, timing lyrics, cutting footage to the beat and writing captions.</span></div>
+      <div class="card"><b>Brand deals are messy</b><span>Brands want artists; artists want deals. The brief, the content and the disclosure live in email threads.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 3">
+    <div class="k">What Earcut does</div>
+    <h2>One song in. A set of finished videos out.</h2>
+    <div class="flow"><span class="step">Add your song</span><span class="arrow">→</span><span class="step">Pick a look</span><span class="arrow">→</span><span class="step">Get videos</span><span class="arrow">→</span><span class="step">Edit and post</span></div>
+    <div class="grid">
+      <div class="card"><span class="num">01</span><b>Finds the moments</b><span>Tempo, beat grid and the strongest sections of the track, with lyrics found or transcribed.</span></div>
+      <div class="card"><span class="num">02</span><b>Directs the look</b><span>Type, colour grade, cutting pace and a shot list written from the lyrics.</span></div>
+      <div class="card"><span class="num">03</span><b>Cuts on the beat</b><span>From the music video, the artist's own clips, AI-generated shots or stock footage.</span></div>
+      <div class="card"><span class="num">04</span><b>Artist stays in control</b><span>Move the hook, drag cuts, swap shots, rewrite lines. Posted from the artist's own account.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 4">
+    <div class="k">Pictures that follow the words</div>
+    <h2>Every lyric line gets <span class="serif">its own shot.</span></h2>
+    <p class="lead">Claude reads the lyrics and writes a director's shot list in one visual world. A video model renders each shot, and the edit shows it while that line is sung.</p>
+    <div class="grid">
+      <div class="card"><b>“Mi-e dor de tine când plouă”</b><span>→ rain on a window at night</span></div>
+      <div class="card"><b>“OK, let's party, say olé”</b><span>→ rooftop crowd in silhouette, confetti, handheld push-in</span></div>
+      <div class="card"><b>“headlights on the empty road”</b><span>→ car headlights on a night road, slow dolly</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 5">
+    <div class="k">Brand partners</div>
+    <h2>Brands meet artists here.</h2>
+    <div class="flow"><span class="step">Brand posts an offer</span><span class="arrow">→</span><span class="step">Artist accepts it for a song</span><span class="arrow">→</span><span class="step">Earcut makes the videos</span></div>
+    <p class="lead">The product appears in the videos, the brand's call to action closes them, and every post carries a “Paid partnership” tag and #ad.</p>
+  </section>
+
+  <section class="slide" aria-label="Slide 6">
+    <div class="k">Business model</div>
+    <div class="row"><div class="big">%</div><h2 style="margin:0">A small percentage of each brand deal.</h2></div>
+    <p class="lead">Artists make videos with Earcut. When a brand deal runs through Earcut, we take a small share of it.</p>
+  </section>
+
+  <section class="slide" aria-label="Slide 7">
+    <div class="k">How it's built</div>
+    <h2>Real tools, working today.</h2>
+    <div class="grid">
+      <div class="card"><b>Claude</b><span>Plans the videos, writes openings in English and Romanian, turns lyrics into shot lists, reads artist sites.</span></div>
+      <div class="card"><b>Video generation</b><span>Google Veo 3.1 for AI shots, 9:16, written shot by shot.</span></div>
+      <div class="card"><b>Audio</b><span>Beat and section detection; lyrics from timed databases or speech-to-text.</span></div>
+      <div class="card"><b>Rendering</b><span>Remotion: frame-accurate edits in the browser preview and in the final MP4.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 8">
+    <div class="k">Next</div>
+    <h2>From videos to a partnership platform.</h2>
+    <div class="grid">
+      <div class="card"><b>Direct publishing</b><span>Post and schedule straight to TikTok, Instagram and YouTube.</span></div>
+      <div class="card"><b>Deals end to end</b><span>Brand approval, payment and reporting inside Earcut.</span></div>
+      <div class="card"><b>More languages</b><span>Beyond English and Romanian, market by market.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 9">
+    <div class="k">Try it</div>
+    <h1>earcut.com</h1>
+    <p class="lead">Open the Studio and try it as an artist or as a brand.</p>
+    <a class="cta" href="https://app.earcut.com/">Open Studio →</a>
+    <p class="note">AI-assisted content is labelled in the Studio and in every export.</p>
+  </section>
+
+</main>
+<div class="bar" id="bar"></div>
+<div class="nav"><span id="count"></span><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  let i = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+    document.getElementById("bar").style.width = ((i + 1) / slides.length) * 100 + "%";
+    document.getElementById("count").textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+  document.getElementById("prev").onclick = () => show(i - 1);
+  document.getElementById("next").onclick = () => show(i + 1);
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === "Home") show(0); if (e.key === "End") show(slides.length - 1);
+  });
+  let x0 = null;
+  addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  show(i);
+</script>
+</body>
+</html>
