@@ -21,37 +21,68 @@ const useCases: { title: string; who: string; body: string; poster: string; vide
 
 // Hero reels: what Earcut makes today. Song videos cut from AI shots, and brand-partnership videos.
 // All media is AI-generated; handles, songs and brands are fictional.
-type Tile = { kind: "song" | "brand"; video?: string; poster: string; hook: string; user: string; song?: string; brand?: string; product?: string };
+type Tile = { app: "reels" | "tiktok"; kind: "song" | "brand"; video?: string; poster: string; hook: string; user: string; caption: string; sound: string; likes: string; comments: string; brand?: string; product?: string };
 const tiles: Tile[] = [
-  { kind: "song", video: "/hero/crowd.mp4", poster: "/hero/crowd.jpg", hook: "the drop hits at 0:42", user: "neonharbor", song: "Rooftop" },
-  { kind: "brand", poster: "/hero/fizz.jpg", hook: "summer tastes like this", user: "mara.sings", brand: "Fizz & Co", product: "Sparkling Lime" },
-  { kind: "song", video: "/hero/fireworks.mp4", poster: "/hero/fireworks.jpg", hook: "this one's for the last night of summer", user: "lunaria", song: "Golden Hour" },
-  { kind: "brand", poster: "/hero/velour.jpg", hook: "ten minutes to stage", user: "vlad.wav", brand: "Velour", product: "Glow lipstick, Coral 07" },
-  { kind: "song", video: "/hero/dancer.mp4", poster: "/hero/dancer.jpg", hook: "wait for the second line", user: "the.fizz", song: "Olé" },
-  { kind: "brand", poster: "/hero/lumen.jpg", hook: "front row, every night", user: "noir.collective", brand: "Lumen", product: "Shot on Lumen X" },
+  { app: "reels", kind: "song", video: "/hero/crowd.mp4", poster: "/hero/crowd.jpg", hook: "the drop hits at 0:42", user: "neonharbor", caption: "rooftop, 2am, this one 🔁", sound: "neonharbor · Rooftop", likes: "48.2K", comments: "1,204" },
+  { app: "tiktok", kind: "brand", poster: "/hero/fizz.jpg", hook: "summer tastes like this", user: "mara.sings", caption: "new song + my summer drink #ad", sound: "mara.sings · Paper Moon", likes: "112K", comments: "2,381", brand: "Fizz & Co", product: "Sparkling Lime" },
+  { app: "reels", kind: "song", video: "/hero/fireworks.mp4", poster: "/hero/fireworks.jpg", hook: "this one's for the last night of summer", user: "lunaria", caption: "golden hour, out friday", sound: "lunaria · Golden Hour", likes: "23.9K", comments: "640" },
+  { app: "tiktok", kind: "brand", poster: "/hero/velour.jpg", hook: "ten minutes to stage", user: "vlad.wav", caption: "getting ready with Coral 07 #ad", sound: "vlad.wav · Overdrive", likes: "86.4K", comments: "1,977", brand: "Velour", product: "Glow lipstick" },
+  { app: "tiktok", kind: "song", video: "/hero/dancer.mp4", poster: "/hero/dancer.jpg", hook: "wait for the second line", user: "the.fizz", caption: "say olé 💃", sound: "the.fizz · Olé", likes: "204K", comments: "4,512" },
+  { app: "reels", kind: "brand", poster: "/hero/lumen.jpg", hook: "front row, every night", user: "noir.collective", caption: "shot the whole show on it #ad", sound: "noir.collective · Static", likes: "31.7K", comments: "905", brand: "Lumen", product: "Shot on Lumen X" },
 ];
 
+const Icon = {
+  heart: <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.7 4.5c2 0 3.4 1.1 5.3 3.2 1.9-2.1 3.3-3.2 5.3-3.2 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z" /></svg>,
+  comment: <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l3.8-1.8c1.2.4 2.5.6 3.8.6 5.5 0 10-3.9 10-8.6S17.5 3 12 3z" /></svg>,
+  share: <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3z" /></svg>,
+  bookmark: <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d="M6 3h12v18l-6-4-6 4z" /></svg>,
+};
+
 function Phone({ t, delay }: { t: Tile; delay: number }) {
+  const tk = t.app === "tiktok";
   return (
-    <div className="rise reel relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl" style={{ animationDelay: `${delay}ms` }}>
+    <div className="rise reel relative aspect-[9/16] overflow-hidden rounded-[22px] border border-white/10 bg-black shadow-2xl" style={{ animationDelay: `${delay}ms` }}>
       {t.video
         ? <video src={t.video} poster={t.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
         : <img src={t.poster} alt="" aria-hidden className="reel-scene absolute inset-0 h-full w-full object-cover" />}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/70" />
-      <div className="absolute inset-x-2.5 top-2.5 flex flex-wrap gap-1 text-[9px] font-semibold text-white">
-        <span className="rounded-full bg-black/50 px-1.5 py-0.5">{t.kind === "brand" ? "Paid partnership" : "AI shots"}</span>
-        <span className="rounded-full bg-black/50 px-1.5 py-0.5">AI-generated</span>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/75" />
+
+      {/* top bar: Reels title, or TikTok's Following | For You */}
+      <div className="absolute inset-x-0 top-2 flex items-center justify-center text-[9px] font-semibold text-white">
+        {tk ? <span><span className="text-white/60">Following</span><span className="mx-1.5 text-white/40">|</span><span className="border-b border-white pb-px">For You</span></span>
+          : <span className="absolute left-2.5 text-[11px] font-bold">Reels</span>}
       </div>
-      <p className="absolute left-3 right-3 top-[30%] text-center text-[15px] font-extrabold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:text-[17px]">{t.hook}</p>
+      <span className="absolute left-2 top-6 rounded-full bg-black/55 px-1.5 py-0.5 text-[8px] font-semibold text-white">AI-generated</span>
+
+      <p className="absolute left-3 right-8 top-[28%] text-center text-[14px] font-extrabold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:text-[16px]">{t.hook}</p>
+
+      {/* right rail */}
+      <div className="absolute bottom-14 right-1.5 flex flex-col items-center gap-2 text-white" aria-hidden>
+        {tk && <span className="relative mb-1 grid size-6 place-items-center rounded-full border border-white bg-gradient-to-br from-hot to-[#3f7f8f] text-[9px] font-bold">{t.user[0].toUpperCase()}<span className="absolute -bottom-1.5 grid size-3 place-items-center rounded-full bg-[#fe2c55] text-[8px] leading-none">+</span></span>}
+        <span className="flex flex-col items-center">{Icon.heart}<span className="text-[7px] font-semibold">{t.likes}</span></span>
+        <span className="flex flex-col items-center">{Icon.comment}<span className="text-[7px] font-semibold">{t.comments}</span></span>
+        {tk ? Icon.bookmark : null}
+        {Icon.share}
+        <span className={`size-5 ${tk ? "rounded-full" : "rounded-md"} border-2 border-white/70 bg-cover bg-center`} style={{ backgroundImage: `url(${t.poster})` }} />
+      </div>
+
+      {/* product card for brand deals */}
       {t.kind === "brand" && (
-        <div className="absolute inset-x-2.5 bottom-11 rounded-lg bg-white px-2 py-1.5 text-black shadow-lg">
-          <span className="block text-[8px] font-bold uppercase tracking-wider text-black/50">{t.brand}</span>
-          <span className="block truncate text-[11px] font-bold">{t.product}</span>
+        <div className="absolute left-2.5 right-9 top-[52%] rounded-lg bg-white/95 px-2 py-1 text-black shadow-lg">
+          <span className="block text-[7px] font-bold uppercase tracking-wider text-black/50">{t.brand}</span>
+          <span className="block truncate text-[10px] font-bold">{t.product}</span>
         </div>
       )}
-      <div className="absolute bottom-3 left-2.5 right-2.5 text-white">
-        <p className="truncate text-[10px] font-bold">@{t.user}</p>
-        {t.song && <p className="mt-0.5 flex items-center gap-1 truncate text-[9px] text-white/75"><span className="reel-disc inline-block size-2.5 rounded-full border border-white/70" />{t.song}</p>}
+
+      {/* bottom: handle, paid partnership, caption, sound */}
+      <div className="absolute bottom-2.5 left-2.5 right-9 text-white">
+        <p className="flex items-center gap-1.5 truncate text-[10px] font-bold">
+          {!tk && <span className="size-4 shrink-0 rounded-full bg-gradient-to-br from-hot to-[#3f7f8f]" />}@{t.user}
+          {!tk && <span className="rounded border border-white/70 px-1 text-[8px] font-semibold">Follow</span>}
+        </p>
+        {t.kind === "brand" && <p className="mt-0.5 text-[8px] text-white/80">Paid partnership{tk ? "" : ` with ${t.brand}`}</p>}
+        <p className="mt-0.5 truncate text-[9px] text-white/90">{t.caption}</p>
+        <p className="mt-0.5 flex items-center gap-1 truncate text-[8px] text-white/75"><span aria-hidden>♫</span>{t.sound}</p>
       </div>
     </div>
   );
@@ -87,19 +118,21 @@ export default function App() {
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-16 lg:min-h-[calc(100svh-1.5rem)] lg:grid-cols-[1.1fr_1fr] lg:pb-16 lg:pt-12">
         <div>
           <h1 className="rise text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl" style={{ animationDelay: "80ms" }}>
-            Short videos built around <span className="text-hot">your song.</span>
+            Short videos where <span className="text-hot">brands meet artists.</span>
           </h1>
           <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-paper/70" style={{ animationDelay: "160ms" }}>
-            Earcut picks a section of your track, cuts footage to the beat, and puts your lyrics on screen. Edit the shots,
-            timing, and text, then export for TikTok, Reels, or Shorts.
+            Brands post offers. Artists apply with their songs. Earcut makes the videos: the song, the product and AI shots
+            cut on the beat, every one marked as a paid partnership.
           </p>
           <div className="rise mt-9 flex flex-wrap items-center gap-4" style={{ animationDelay: "240ms" }}>
-            <a href={STUDIO_URL} className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-hot/70 transition hover:-translate-y-0.5">
-              Add your song →
+            <a href={`${STUDIO_URL}/?as=artist`} className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-hot/70 transition hover:-translate-y-0.5">
+              I'm an artist →
             </a>
-            <a href="#how" className="font-medium text-paper/70 hover:text-paper">See how it works</a>
+            <a href={`${STUDIO_URL}/?as=brand`} className="rounded-full px-7 py-3.5 font-semibold text-paper/85 ring-1 ring-white/20 transition hover:text-paper hover:ring-white/40">
+              I'm a brand owner
+            </a>
           </div>
-          <p className="mt-6 text-sm text-paper/60">Start with an audio file, the music video or a SoundCloud link. Brands can sponsor the videos too.</p>
+          <p className="mt-6 text-sm text-paper/60">Artists also make release videos from their own songs, music videos and clips.</p>
         </div>
 
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
