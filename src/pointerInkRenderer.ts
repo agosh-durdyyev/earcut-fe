@@ -6,7 +6,15 @@ type Drop = {
 type Rect = { x: number; y: number; width: number; height: number };
 
 const MAX_DROPS = 120;
-const MAX_PIXELS = 360_000;
+const MAX_PIXELS = 2_400_000;
+const STAMP_SIZE = 128;
+
+// Precomputed smoothstep alpha ramp eliminates hard pixel staircases on metaball edges.
+const ALPHA_LUT = new Uint8Array(256);
+for (let a = 0; a < 256; a++) {
+  const t = Math.max(0, Math.min(1, (a - 88) / (152 - 88)));
+  ALPHA_LUT[a] = Math.round(t * t * (3 - 2 * t) * 255);
+}
 
 /** Owns one decorative canvas and returns complete React Strict Mode-safe cleanup. */
 export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
@@ -30,13 +38,16 @@ export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
   let sheen: CanvasGradient;
   let previousBounds: Rect | null = null;
 
-  stamp.width = stamp.height = 64;
-  const falloff = stampContext.createRadialGradient(32, 32, 0, 32, 32, 32);
-  falloff.addColorStop(0, '#fff');
-  falloff.addColorStop(.35, 'rgba(255,255,255,.9)');
+  stamp.width = stamp.height = STAMP_SIZE;
+  const half = STAMP_SIZE / 2;
+  const falloff = stampContext.createRadialGradient(half, half, 0, half, half, half);
+  falloff.addColorStop(0, 'rgba(255,255,255,1)');
+  falloff.addColorStop(.25, 'rgba(255,255,255,.92)');
+  falloff.addColorStop(.55, 'rgba(255,255,255,.55)');
+  falloff.addColorStop(.8, 'rgba(255,255,255,.18)');
   falloff.addColorStop(1, 'rgba(255,255,255,0)');
   stampContext.fillStyle = falloff;
-  stampContext.fillRect(0, 0, 64, 64);
+  stampContext.fillRect(0, 0, STAMP_SIZE, STAMP_SIZE);
 
   function supported() { return fine.matches && !motion.matches; }
   function clear() {
@@ -56,9 +67,11 @@ export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
     clear();
     canvas.hidden = !supported();
     if (!supported()) return;
-    ratio = Math.min(.7, 960 / innerWidth, Math.sqrt(MAX_PIXELS / (innerWidth * innerHeight)));
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    ratio = Math.min(dpr, Math.sqrt(MAX_PIXELS / Math.max(1, innerWidth * innerHeight)));
     field.width = canvas.width = Math.ceil(innerWidth * ratio);
     field.height = canvas.height = Math.ceil(innerHeight * ratio);
+    fieldContext!.imageSmoothingEnabled = true;
     sheen = context!.createLinearGradient(0, 0, canvas.width, canvas.height * .6);
     [
       [0, '#f5f8ee'], [.16, '#dde8dc'], [.23, '#7b9282'], [.27, '#ffffff'],
@@ -112,11 +125,11 @@ export function createLiquidPointer(canvas: HTMLCanvasElement): () => void {
     bottom = Math.min(field.height, Math.ceil(bottom));
     if (right <= left || bottom <= top) { clear(); return; }
     previousBounds = { x: left, y: top, width: right - left, height: bottom - top };
-    // Threshold only the active part of the low-resolution density field.
+    // Smoothly threshold only the active bounding box of the density field.
     const image = fc.getImageData(left, top, right - left, bottom - top);
     const pixels = image.data;
     for (let i = 0; i < pixels.length; i += 4) {
-      pixels[i + 3] = Math.max(0, Math.min(255, (pixels[i + 3] - 108) * 13));
+      pixels[i + 3] = ALPHA_LUT[pixels[i + 3]];
       pixels[i] = pixels[i + 1] = pixels[i + 2] = 255;
     }
     context!.putImageData(image, left, top);
