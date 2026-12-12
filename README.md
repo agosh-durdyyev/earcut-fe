@@ -1,6 +1,6 @@
 # earcut-fe
 
-Public landing site for **Earcut** — one song in, a week of TikToks out. Built at HACKSTAGE 2026.
+Public landing site for **Earcut** — one song in, a week of TikToks out.
 
 ```bash
 npm install

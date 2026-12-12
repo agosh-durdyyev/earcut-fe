@@ -74,7 +74,7 @@ export default function App() {
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-10 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
         <div>
           <p className="rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-paper/70">
-            <span className="h-1.5 w-1.5 rounded-full bg-hot" /> Built at HACKSTAGE 2026 · Bucharest
+            <span className="h-1.5 w-1.5 rounded-full bg-hot" /> For artists and labels
           </p>
           <h1 className="rise text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl" style={{ animationDelay: "80ms" }}>
             One MP3 in.<br />
@@ -192,7 +192,7 @@ export default function App() {
 
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-paper/45 sm:flex-row sm:justify-between">
-          <span>Earcut — built in 24 hours at HACKSTAGE 2026, Bucharest.</span>
+          <span>© 2026 Earcut</span>
           <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional. AI content is labelled. · <a href="/privacy" className="underline hover:text-paper">Privacy</a> · <a href="/terms" className="underline hover:text-paper">Terms</a></span>
         </div>
       </footer>
