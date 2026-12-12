@@ -64,18 +64,34 @@ export default function VoiceWave() {
       const blend = reduced.matches ? 1 : 1 - Math.exp(-dt / 65);
       const bounds = phrase!.getBoundingClientRect();
       const radius = Math.max(54, Math.min(120, bounds.height * 0.29));
-      const hovering = pointer && !reduced.matches && field!.dataset.phase === "voice";
+      const scattered = field!.dataset.phase === "scattered";
+      const hovering = pointer && !reduced.matches &&
+        (field!.dataset.phase === "voice" || scattered);
+      // Read transforms before writing hover offsets. These include the current
+      // scatter transition, while the independent translate holds the orbit.
+      const scatterTransforms = hovering && scattered
+        ? glyphs.map(({ node }) => {
+          const transform = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+          return {
+            x: transform.m41 + node.offsetWidth / 2,
+            y: transform.m42 + node.offsetHeight / 2,
+          };
+        })
+        : null;
       let moving = false;
 
-      // Read the field once. Each glyph's resting position comes from the same
-      // normalized coordinates as its CSS, so the loop never measures letters.
+      // Keep the orbit centered on each glyph's current scatter position.
       glyphs.forEach((g, index) => {
         let targetX = 0;
         let targetY = 0;
         if (hovering && pointer) {
           const letter = letters[index];
-          const dx = bounds.left + bounds.width * letter.x - pointer.x;
-          const dy = bounds.top + bounds.height * letter.y - pointer.y;
+          const scatter = scatterTransforms?.[index];
+          // The transform also centers the glyph by half its own dimensions.
+          const centerX = scatter?.x ?? 0;
+          const centerY = scatter?.y ?? 0;
+          const dx = bounds.left + bounds.width * letter.x + centerX - pointer.x;
+          const dy = bounds.top + bounds.height * letter.y + centerY - pointer.y;
           const distance = Math.hypot(dx, dy);
           if (distance < radius) {
             const t = 1 - distance / radius;
@@ -98,7 +114,7 @@ export default function VoiceWave() {
           moving = true;
         }
       });
-      if (moving) frame = requestAnimationFrame(draw);
+      if (moving || hovering && scattered) frame = requestAnimationFrame(draw);
       else previousTime = 0;
     }
 
