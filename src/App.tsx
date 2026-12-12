@@ -91,7 +91,6 @@ function SiteNav() {
           </summary>
           <nav aria-label="Main" className="absolute inset-x-0 top-[calc(100%+0.5rem)] grid gap-1 rounded-2xl bg-[#292c27] p-2 shadow-2xl ring-1 ring-white/10 sm:inset-x-auto sm:right-0 sm:w-64">
             <a href="#how" onClick={close} className="flex min-h-11 items-center rounded-xl px-3 text-sm text-paper/85 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-hot">How it works</a>
-            <a href="#honest" onClick={close} className="flex min-h-11 items-center rounded-xl px-3 text-sm text-paper/85 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-hot">Honest labels</a>
             <a href={STUDIO_URL} onClick={close} className="flex min-h-11 items-center justify-between rounded-xl bg-hot px-3 text-sm font-semibold text-ink hover:brightness-110 focus-visible:outline-2 focus-visible:outline-paper">Open Studio <span aria-hidden="true">↗</span></a>
           </nav>
         </details>
@@ -206,19 +205,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Honest labels */}
-      <section id="honest" className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="rounded-3xl bg-gradient-to-br from-vio/25 to-hot/20 p-10 sm:p-14">
-          <h2 className="max-w-3xl text-3xl font-black tracking-tight sm:text-4xl">Every video says how it was made.</h2>
-          <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
-            <span className="rounded-full bg-ink/60 px-4 py-2">AI-assisted</span>
-            <span className="rounded-full bg-ink/60 px-4 py-2">Human-filmed · source reviewed</span>
-            <span className="rounded-full bg-ink/60 px-4 py-2">Mixed</span>
-          </div>
-          <p className="mt-6 max-w-2xl leading-relaxed text-paper/75">No fake faces, no fake voices. AI videos use the artist's own official assets, and every export carries its label.</p>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-6 pb-28 text-center">
         <h2 className="text-4xl font-black tracking-tight sm:text-6xl">Your next release deserves<br />more than one video.</h2>
@@ -241,7 +227,7 @@ export default function App() {
           </div>
           <div className="flex flex-col gap-2 pt-6 text-sm text-paper/60 sm:flex-row sm:justify-between">
             <span className="shrink-0">© 2026 Earcut</span>
-            <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional. AI content is labelled.</span>
+            <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional.</span>
           </div>
         </div>
       </footer>
