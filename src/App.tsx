@@ -11,7 +11,7 @@ import retro from "./assets/looks/retro.webp";
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 
 const steps = [
-  { n: "01", title: "Add your song", body: "Upload a file or paste a YouTube or SoundCloud link. Earcut reads the tempo and beat and picks a section to cut around." },
+  { n: "01", title: "Add your song", body: "Upload the audio or the music video, or paste a SoundCloud link. Earcut reads the tempo and beat and picks a section to cut around." },
   { n: "02", title: "Pick a look", body: "Cinematic, hype, dreamy, raw, retro or dark. Or let Earcut read the song and choose the type, the colour grade and the pace for you." },
   { n: "03", title: "Get video drafts", body: "Review short videos with on-screen lyrics, footage cut to the beat, and opening lines you can rewrite." },
   { n: "04", title: "Edit and post", body: "Move the hook, drag the cuts, swap a clip, rewrite a line. Download the MP4s or put them on the calendar." },
@@ -114,7 +114,7 @@ export default function App() {
           </p>
           <div className="rise mt-9 flex flex-wrap items-center gap-4" style={{ animationDelay: "240ms" }}>
             <a href={STUDIO_URL} className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-hot/70 transition hover:-translate-y-0.5">
-              Add a song →
+              Add your song →
             </a>
             <a href="#how" className="font-medium text-paper/70 hover:text-paper">See how it works</a>
           </div>
@@ -186,6 +186,7 @@ export default function App() {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">Brand partners</p>
             <h2 className="mt-3 text-4xl font-black tracking-tight">Brands meet artists here.</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-paper/65">A brand posts an offer: the product, a short brief, a budget. An artist accepts it for a song, and Earcut makes the videos with the product in them. Every post is marked as a paid partnership.</p>
+            <p className="mt-3 text-sm text-paper/50">How Earcut earns: a small percentage of each brand deal.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={STUDIO_URL} className="rounded-full bg-hot px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5">Post an offer →</a>
               <a href={STUDIO_URL} className="rounded-full px-6 py-3 font-semibold text-paper/80 ring-1 ring-white/20 hover:text-paper">See offers as an artist</a>
@@ -202,7 +203,7 @@ export default function App() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-6 pb-28 text-center">
         <h2 className="text-4xl font-black tracking-tight sm:text-6xl">Your next release deserves<br />more than one video.</h2>
-        <a href={STUDIO_URL} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-ink transition hover:-translate-y-0.5">Drop your song →</a>
+        <a href={STUDIO_URL} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-ink transition hover:-translate-y-0.5">Add your song →</a>
       </section>
 
       <footer className="bg-[#151714]">
