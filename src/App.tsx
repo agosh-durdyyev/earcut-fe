@@ -1,12 +1,5 @@
-import type React from "react";
 import VoiceWave from "./VoiceWave";
 import LiquidPointer from "./LiquidPointer";
-import cinematic from "./assets/looks/cinematic.webp";
-import dark from "./assets/looks/dark.webp";
-import dreamy from "./assets/looks/dreamy.webp";
-import hype from "./assets/looks/hype.webp";
-import raw from "./assets/looks/raw.webp";
-import retro from "./assets/looks/retro.webp";
 
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -14,68 +7,52 @@ const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 
 const steps = [
   { n: "01", title: "Add your song", body: "Upload the audio or the music video, or paste a SoundCloud link. Earcut reads the tempo and beat and picks a section to cut around." },
-  { n: "02", title: "Pick a look", body: "Cinematic, hype, dreamy, raw, retro or dark. Or let Earcut read the song and choose the type, the colour grade and the pace for you." },
+  { n: "02", title: "Pick the footage", body: "AI shots written from your lyrics, your music video, or your own clips. Earcut picks the look and the cutting pace to fit the song." },
   { n: "03", title: "Get video drafts", body: "Review short videos with on-screen lyrics, footage cut to the beat, and opening lines you can rewrite." },
   { n: "04", title: "Edit and post", body: "Move the hook, drag the cuts, swap a clip, rewrite a line. Download the MP4s or put them on the calendar." },
 ];
 
-const looks: { name: string; line: string; image: string; position?: string; sample: string; type: React.CSSProperties }[] = [
-  { name: "Cinematic", line: "Slow cuts, film grain, an elegant serif", image: cinematic, sample: "out now", type: { fontFamily: "Georgia, serif", fontStyle: "italic" } },
-  { name: "Hype", line: "Cuts on every other beat, flashes, huge words", image: hype, sample: "OUT NOW", type: { fontWeight: 900, letterSpacing: "-0.02em" } },
-  { name: "Dreamy", line: "Soft glow, lyrics word by word", image: dreamy, position: "center 40%", sample: "out now", type: { fontFamily: "Georgia, serif", fontStyle: "italic" } },
-  { name: "Raw", line: "Phone-shot feel with native captions", image: raw, position: "25% center", sample: "out now", type: { fontWeight: 800 } },
-  { name: "Retro", line: "Scanlines, marker type, zoom hits", image: retro, position: "center 43%", sample: "Out now!", type: { fontFamily: "'Comic Sans MS', cursive", fontWeight: 700 } },
-  { name: "Dark", line: "Black and white, hard flashes, poster type", image: dark, sample: "OUT NOW", type: { fontWeight: 900 } },
+const useCases: { title: string; who: string; body: string; poster: string; video?: string }[] = [
+  { title: "Release videos", who: "for artists", body: "Add the song. Earcut finds the strongest sections, writes a shot list from the lyrics, generates the shots and cuts them on the beat.", poster: "/hero/crowd.jpg", video: "/hero/crowd.mp4" },
+  { title: "Music video cutdowns", who: "for artists and labels", body: "Upload the official music video. Earcut picks the best moments and cuts vertical shorts in sync with the singing.", poster: "/hero/fireworks.jpg", video: "/hero/fireworks.mp4" },
+  { title: "Brand tests", who: "for brand owners", body: "Put two or three products in front of the same artist's audience before paying for a shoot. Every video is marked as a paid partnership.", poster: "/hero/velour.jpg" },
+  { title: "Your own footage", who: "for artists", body: "Drop phone clips from shows and backstage. Earcut edits them to the beat and adds the opening line.", poster: "/hero/sunline.jpg" },
 ];
 
-// Hero reels: each one shows a different look (type, grade, motion). Artists are fictional.
-type Tile = { look: string; hook: string; lyric: string; user: string; song: string; c1: string; c2: string; c3: string; font: React.CSSProperties; reply?: string; bw?: boolean; box?: boolean };
+// Hero reels: what Earcut makes today. Song videos cut from AI shots, and brand-partnership videos.
+// All media is AI-generated; handles, songs and brands are fictional.
+type Tile = { kind: "song" | "brand"; video?: string; poster: string; hook: string; user: string; song?: string; brand?: string; product?: string };
 const tiles: Tile[] = [
-  { look: "Cinematic", hook: "pov: it's 3am and this comes on", lyric: "headlights on the empty road", user: "neonharbor", song: "Lights Out", c1: "#1b1a17", c2: "#c9a46a", c3: "#5a4a35", font: { fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: "italic", fontWeight: 400 } },
-  { look: "Raw", hook: "yes, it's out. start at the bridge", lyric: "say it like you mean it", user: "mara.sings", song: "Paper Moon", c1: "#14304a", c2: "#2a7fa8", c3: "#0d1b26", font: { fontWeight: 800 }, reply: "song name pls 😭", box: true },
-  { look: "Hype", hook: "THE DROP AT 0:42", lyric: "WE DON'T SLOW DOWN", user: "vlad.wav", song: "Overdrive", c1: "#1a0b2e", c2: "#e3236b", c3: "#ffcf3a", font: { fontFamily: "'Anton', Impact, sans-serif", letterSpacing: "0.01em", fontWeight: 400 } },
-  { look: "Dreamy", hook: "this one feels like summer ending", lyric: "stay a little longer", user: "lunaria", song: "Golden Hour", c1: "#2c2440", c2: "#b28fd6", c3: "#ffd9ec", font: { fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: "italic", fontWeight: 400 } },
-  { look: "Retro", hook: "Wait for the second line!", lyric: "dancing in the kitchen", user: "the.fizz", song: "Soda Pop", c1: "#25122b", c2: "#e0673b", c3: "#38c9c0", font: { fontFamily: "'Permanent Marker', cursive", fontWeight: 400 } },
-  { look: "Dark", hook: "YOU ASKED FOR THE CHORUS", lyric: "NOTHING LEFT TO LOSE", user: "noir.collective", song: "Static", c1: "#050505", c2: "#7a7a7a", c3: "#1c1c1c", font: { fontFamily: "'Anton', Impact, sans-serif", letterSpacing: "0.02em", fontWeight: 400 }, bw: true },
+  { kind: "song", video: "/hero/crowd.mp4", poster: "/hero/crowd.jpg", hook: "the drop hits at 0:42", user: "neonharbor", song: "Rooftop" },
+  { kind: "brand", poster: "/hero/fizz.jpg", hook: "summer tastes like this", user: "mara.sings", brand: "Fizz & Co", product: "Sparkling Lime" },
+  { kind: "song", video: "/hero/fireworks.mp4", poster: "/hero/fireworks.jpg", hook: "this one's for the last night of summer", user: "lunaria", song: "Golden Hour" },
+  { kind: "brand", poster: "/hero/velour.jpg", hook: "ten minutes to stage", user: "vlad.wav", brand: "Velour", product: "Glow lipstick, Coral 07" },
+  { kind: "song", video: "/hero/dancer.mp4", poster: "/hero/dancer.jpg", hook: "wait for the second line", user: "the.fizz", song: "Olé" },
+  { kind: "brand", poster: "/hero/lumen.jpg", hook: "front row, every night", user: "noir.collective", brand: "Lumen", product: "Shot on Lumen X" },
 ];
-
 
 function Phone({ t, delay }: { t: Tile; delay: number }) {
-  const d = `${(delay % 7) * 0.37}s`;
   return (
-    <div className="rise reel relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl" style={{ animationDelay: `${delay}ms`, filter: t.bw ? "grayscale(1) contrast(1.2)" : undefined }}>
-      {/* the "footage": drifting light over a graded base, slow push-in */}
-      <div className="reel-scene absolute -inset-6" style={{ animationDelay: `-${d}`, background: `radial-gradient(circle at 30% 30%, ${t.c2}cc, transparent 45%), radial-gradient(circle at 75% 70%, ${t.c3}bb, transparent 50%), linear-gradient(160deg, ${t.c1}, ${t.c3})` }} />
-      <div className="reel-light absolute inset-0" style={{ animationDelay: `-${d}` }} />
-      <div className="reel-grain absolute inset-0" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.6)_100%)]" />
-
-      <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between text-[9px] font-semibold text-white/85">
-        <span className="rounded-full bg-black/40 px-1.5 py-0.5 uppercase tracking-wider">{t.look}</span>
-        <span className="rounded-full bg-black/40 px-1.5 py-0.5">AI</span>
+    <div className="rise reel relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl" style={{ animationDelay: `${delay}ms` }}>
+      {t.video
+        ? <video src={t.video} poster={t.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+        : <img src={t.poster} alt="" aria-hidden className="reel-scene absolute inset-0 h-full w-full object-cover" />}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/70" />
+      <div className="absolute inset-x-2.5 top-2.5 flex flex-wrap gap-1 text-[9px] font-semibold text-white">
+        <span className="rounded-full bg-black/50 px-1.5 py-0.5">{t.kind === "brand" ? "Paid partnership" : "AI shots"}</span>
+        <span className="rounded-full bg-black/50 px-1.5 py-0.5">AI-generated</span>
       </div>
-
-      {t.reply && (
-        <div className="absolute left-2.5 right-6 top-9 flex items-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-black shadow-lg">
-          <span className="size-4 shrink-0 rounded-full bg-gradient-to-br from-hot to-[#3f7f8f]" />
-          <span className="min-w-0 leading-tight"><span className="block text-[7px] text-black/50">Reply to @late.drives</span><span className="block truncate text-[10px] font-bold">{t.reply}</span></span>
+      <p className="absolute left-3 right-3 top-[30%] text-center text-[15px] font-extrabold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:text-[17px]">{t.hook}</p>
+      {t.kind === "brand" && (
+        <div className="absolute inset-x-2.5 bottom-11 rounded-lg bg-white px-2 py-1.5 text-black shadow-lg">
+          <span className="block text-[8px] font-bold uppercase tracking-wider text-black/50">{t.brand}</span>
+          <span className="block truncate text-[11px] font-bold">{t.product}</span>
         </div>
       )}
-
-      <p className={`absolute left-3 right-7 text-center leading-[1.05] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] ${t.reply ? "top-[34%]" : "top-[22%]"} ${t.box ? "" : "text-[15px] sm:text-[17px]"}`} style={t.font}>
-        {t.box ? <span className="box-decoration-clone rounded-md bg-white px-1.5 py-0.5 text-[12px] font-extrabold leading-[1.7] text-black sm:text-[13px]">{t.hook}</span> : t.hook}
-      </p>
-
-      <p className={`reel-lyric absolute left-3 right-8 ${t.reply ? "top-[66%]" : "top-[58%]"} text-center text-[13px] leading-tight sm:text-[15px]`} style={{ ...t.font, animationDelay: `-${d}` }}>{t.lyric}</p>
-
-      <div className="absolute bottom-10 right-1.5 flex flex-col items-center gap-2 text-white/90" aria-hidden>
-        {[0, 1, 2].map((k) => <span key={k} className="grid size-5 place-items-center rounded-full bg-black/30"><span className="size-2 rounded-full bg-white/85" /></span>)}
-      </div>
-      <div className="absolute bottom-3.5 left-2.5 right-8 text-white">
+      <div className="absolute bottom-3 left-2.5 right-2.5 text-white">
         <p className="truncate text-[10px] font-bold">@{t.user}</p>
-        <p className="mt-0.5 flex items-center gap-1 truncate text-[9px] text-white/75"><span className="reel-disc inline-block size-2.5 rounded-full border border-white/70" />{t.song}</p>
+        {t.song && <p className="mt-0.5 flex items-center gap-1 truncate text-[9px] text-white/75"><span className="reel-disc inline-block size-2.5 rounded-full border border-white/70" />{t.song}</p>}
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/20"><div className="reel-progress h-full bg-white" style={{ animationDelay: `-${d}` }} /></div>
     </div>
   );
 }
@@ -89,7 +66,7 @@ function SiteNav() {
         </a>
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
           <a href="#how" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">How it works</a>
-          <a href="#looks" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">Looks</a>
+          <a href="#use-cases" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">Use cases</a>
           <a href="#brands" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">For brands</a>
           <a href="/pitch" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">Pitch</a>
           <ThemeToggle />
@@ -151,20 +128,25 @@ export default function App() {
         </div>
       </section>
 
-      {/* Looks */}
-      <section id="looks" className="mx-auto max-w-6xl px-6 py-24">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">Looks</p>
-        <h2 className="mt-3 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">Six looks, or one picked for your song.</h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/65">Earcut listens to the tempo, the energy and the lyrics, then chooses the type, the colour grade, the cutting pace and the shots to search for.</p>
-        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
-          {looks.map((l) => (
-            <div key={l.name} className="overflow-hidden rounded-2xl border border-white/10">
-              <div className="relative flex h-36 items-end overflow-hidden bg-black p-4">
-                <img src={l.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" style={{ objectPosition: l.position }} />
-                <span className="relative text-2xl leading-none text-white drop-shadow-[0_1px_4px_#000] sm:text-3xl" style={l.type}>{l.sample}</span>
+      {/* Use cases */}
+      <section id="use-cases" className="mx-auto max-w-6xl px-6 py-24">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">What you can make</p>
+        <h2 className="mt-3 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">One song, four kinds of video.</h2>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          {useCases.map((u) => (
+            <article key={u.title} className="group grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] sm:grid-cols-[160px_1fr]">
+              <div className="relative aspect-[9/16] max-h-72 overflow-hidden bg-black sm:max-h-none">
+                {u.video
+                  ? <video src={u.video} poster={u.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+                  : <img src={u.poster} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />}
+                <span className="absolute left-2 top-2 rounded-full bg-black/55 px-1.5 py-0.5 text-[9px] font-semibold text-white">AI-generated</span>
               </div>
-              <div className="bg-white/[0.03] p-4"><p className="font-bold">{l.name}</p><p className="mt-1 text-sm text-paper/55">{l.line}</p></div>
-            </div>
+              <div className="flex flex-col justify-center p-6">
+                <p className="font-mono text-xs text-paper/45">{u.who}</p>
+                <h3 className="mt-2 text-2xl font-black tracking-tight">{u.title}</h3>
+                <p className="mt-3 leading-relaxed text-paper/65">{u.body}</p>
+              </div>
+            </article>
           ))}
         </div>
       </section>
