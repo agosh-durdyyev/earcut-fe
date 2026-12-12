@@ -13,7 +13,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--paper); font-family: Inter, system-ui, sans-serif; overflow: hidden; }
   .deck { position: fixed; inset: 0; }
-  .slide { position: absolute; inset: 0; display: grid; align-content: center; padding: clamp(24px, 6vw, 96px); opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+  .slide { position: absolute; inset: 0; display: grid; align-content: center; padding: clamp(72px, 7vw, 110px) clamp(24px, 6vw, 96px); opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
   .slide.on { opacity: 1; transform: none; pointer-events: auto; }
   .k { font: 600 13px/1 Inter; letter-spacing: .22em; text-transform: uppercase; color: var(--leaf); }
   h1 { font-size: clamp(44px, 8vw, 112px); line-height: .95; letter-spacing: -.04em; margin: 18px 0 0; font-weight: 900; max-width: 14ch; }
@@ -40,19 +40,42 @@
   .nav button:focus-visible, .cta:focus-visible { outline: 2px solid var(--leaf2); outline-offset: 3px; }
   .home { position: fixed; left: 20px; top: 16px; }
   @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+  .media { display: flex; gap: 14px; margin-top: 36px; }
+  .split h1 { font-size: clamp(40px, 5.6vw, 84px); }
+  .split h2 { font-size: clamp(30px, 4vw, 56px); }
+  .phone { position: relative; width: clamp(100px, 11vw, 170px); aspect-ratio: 9/16; border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--line); flex: none; }
+  .phone img, .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .phone .tags { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .phone .tags span { background: #0009; color: #fff; font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 6px; }
+  .phone .cap { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #fff; color: #111; border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 700; }
+  .phone .cap small { display: block; font-size: 9px; color: #777; text-transform: uppercase; letter-spacing: .08em; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .pair { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 12px; }
+  .pair .phone { width: 96px; border-radius: 12px; }
+  .pair b { display: block; font-size: 17px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+  .pair span { color: var(--muted); font-size: 14px; }
+  .invoice { width: 100%; max-width: 420px; border-radius: 14px; box-shadow: 0 20px 60px #0008; background: #fff; }
+  @media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
 <a class="home" href="/" aria-label="Earcut home"><img class="logo" src="/brand/logo-light.png" alt="Earcut"></a>
 <main class="deck" aria-live="polite">
 
-  <section class="slide on" aria-label="Slide 1">
-    <div class="k">Earcut</div>
-    <h1>Short videos built around <span class="accent">your song.</span></h1>
-    <p class="lead">Earcut turns a song into short videos for TikTok, Reels and Shorts, and lets brands and artists make paid partnerships out of them.</p>
+  <section class="slide on" aria-label="Earcut">
+    <div class="split">
+      <div>
+        <div class="k">Earcut</div>
+        <h1>Short videos built around <span class="accent">your song.</span></h1>
+        <p class="lead">Earcut turns a song into short videos for TikTok, Reels and Shorts, and lets brands and artists make paid partnerships out of them.</p>
+        <p class="note"><b>Why "Earcut":</b> the ear is the part of a song that catches you; the cut is the edit. Like the ear-clipping algorithm that slices a complex shape into simple triangles, Earcut slices a song into short pieces people stop for.</p>
+      </div>
+      <div class="media"><div class="phone"><video src="/hero/fireworks.mp4" poster="/hero/fireworks.jpg" autoplay muted loop playsinline></video><div class="tags"><span>AI shots</span><span>AI-generated</span></div></div><div class="phone"><img src="/hero/fizz.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span>AI-generated</span></div><div class="cap"><small>Fizz & Co</small>Sparkling Lime</div></div><div class="phone"><video src="/hero/crowd.mp4" poster="/hero/crowd.jpg" autoplay muted loop playsinline></video><div class="tags"><span>AI shots</span><span>AI-generated</span></div></div></div>
+    </div>
   </section>
 
-  <section class="slide" aria-label="Slide 2">
+  <section class="slide" aria-label="The problem">
     <div class="k">The problem</div>
     <h2>A release needs dozens of short videos. <span class="serif">Nobody has time to cut them.</span></h2>
     <div class="grid">
@@ -62,10 +85,10 @@
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 3">
+  <section class="slide" aria-label="What Earcut does">
     <div class="k">What Earcut does</div>
     <h2>One song in. A set of finished videos out.</h2>
-    <div class="flow"><span class="step">Add your song</span><span class="arrow">→</span><span class="step">Pick a look</span><span class="arrow">→</span><span class="step">Get videos</span><span class="arrow">→</span><span class="step">Edit and post</span></div>
+    <div class="flow"><span class="step">Add your song</span><span class="arrow">→</span><span class="step">Pick the footage</span><span class="arrow">→</span><span class="step">Get videos</span><span class="arrow">→</span><span class="step">Edit and post</span></div>
     <div class="grid">
       <div class="card"><span class="num">01</span><b>Finds the strongest sections</b><span>Add a track or its music video. Earcut reads the beat, picks the best moments and gets timed lyrics.</span></div>
       <div class="card"><span class="num">02</span><b>Writes the openings</b><span>Opening lines in English and Romanian, plus a look: type, colour grade and cutting pace.</span></div>
@@ -74,69 +97,93 @@
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 4">
+  <section class="slide" aria-label="Shots that follow the lyrics">
     <div class="k">Pictures that follow the words</div>
     <h2>Every lyric line gets <span class="serif">its own shot.</span></h2>
-    <p class="lead">Claude reads the lyrics and writes a director's shot list in one visual world. A video model renders each shot, and the edit shows it while that line is sung.</p>
+    <p class="lead">Claude reads the lyrics and writes a shot list in one visual world. Google Veo renders each shot; the edit shows it while that line is sung. Real outputs from today:</p>
     <div class="grid">
-      <div class="card"><b>“Mi-e dor de tine când plouă”</b><span>→ rain on a window at night</span></div>
-      <div class="card"><b>“OK, let's party, say olé”</b><span>→ rooftop crowd in silhouette, confetti, handheld push-in</span></div>
-      <div class="card"><b>“headlights on the empty road”</b><span>→ car headlights on a night road, slow dolly</span></div>
+      <div class="pair"><div class="phone"><video src="/hero/crowd.mp4" poster="/hero/crowd.jpg" autoplay muted loop playsinline></video><div class="tags"></div></div><div><b>“OK, let's party, say olé”</b><span>crowd in silhouette jumping on a rooftop, handheld push-in</span></div></div>
+      <div class="pair"><div class="phone"><video src="/hero/fireworks.mp4" poster="/hero/fireworks.jpg" autoplay muted loop playsinline></video><div class="tags"></div></div><div><b>“Soy latina y la noche we own it”</b><span>fireworks over a coastal rooftop party at dusk</span></div></div>
+      <div class="pair"><div class="phone"><video src="/hero/dancer.mp4" poster="/hero/dancer.jpg" autoplay muted loop playsinline></video><div class="tags"></div></div><div><b>“OK, let's party, say olé”</b><span>a red skirt swirling on wet tiles, slow orbit</span></div></div>
     </div>
+    <p class="note">All shots are AI-generated and labelled.</p>
   </section>
 
-  <section class="slide" aria-label="Slide 5">
-    <div class="k">Brand partners</div>
-    <h2>Brands meet artists here.</h2>
-    <div class="flow"><span class="step">Brand posts an offer</span><span class="arrow">→</span><span class="step">Artist accepts it for a song</span><span class="arrow">→</span><span class="step">Earcut makes the videos with the product in them</span></div>
-    <p class="lead">Every video is marked as a paid partnership: a “Paid partnership” tag on screen and #ad in the caption. The brand's call to action closes the video.</p>
+  <section class="slide" aria-label="Brand partners">
+    <div class="split">
+      <div>
+        <div class="k">Brand partners</div>
+        <h2>Brands meet artists here.</h2>
+        <div class="flow"><span class="step">Brand posts an offer</span><span class="arrow">→</span><span class="step">Artist applies with a song</span><span class="arrow">→</span><span class="step">Videos with the product</span></div>
+        <p class="lead">Every video is marked as a paid partnership: a tag on screen and #ad in the caption. The brand's call to action closes the video.</p>
+      </div>
+      <div class="media"><div class="phone"><img src="/hero/velour.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span>AI-generated</span></div><div class="cap"><small>Velour</small>Glow lipstick</div></div><div class="phone"><img src="/hero/lumen.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span>AI-generated</span></div><div class="cap"><small>Lumen</small>Shot on Lumen X</div></div></div>
+    </div>
+    <p class="note">AI-generated examples. Fictional artists and brands.</p>
   </section>
 
   <section class="slide" aria-label="Test before you shoot">
-    <div class="k">Why brands use it</div>
-    <h2>Test before you shoot.</h2>
-    <p class="lead">A real shoot with an artist costs a production budget before anyone knows if the product fits. With Earcut, a brand puts two or three products, or two or three hooks, in front of the same artist's audience first.</p>
-    <div class="grid">
-      <div class="card"><span class="num">01</span><b>Make variants in a day</b><span>Same song, same artist, different product or opening line. AI shots instead of a set and a crew.</span></div>
-      <div class="card"><span class="num">02</span><b>See what lands</b><span>Post the variants and compare them with each platform's own stats: watch time, shares, comments.</span></div>
-      <div class="card"><span class="num">03</span><b>Shoot the winner</b><span>Spend the real budget on the product and hook that already worked, with the artist.</span></div>
+    <div class="split">
+      <div>
+        <div class="k">Why brands use it</div>
+        <h2>Test before you shoot.</h2>
+        <p class="lead">A real shoot costs a production budget before anyone knows if the product fits. With Earcut a brand puts two or three products, or two or three hooks, in front of the same artist's audience first, compares them with each platform's own stats, and shoots the winner.</p>
+        <p class="note">AI video gets better every few months, so the test gets closer to the real thing over time.</p>
+      </div>
+      <div class="media"><div class="phone"><img src="/hero/fizz.jpg" alt="AI-generated example"><div class="tags"><span>Variant A</span></div><div class="cap"><small>Fizz & Co</small>Sparkling Lime</div></div><div class="phone"><img src="/hero/nordwind.jpg" alt="AI-generated example"><div class="tags"><span>Variant B</span></div><div class="cap"><small>Nordwind</small>Pulse sneakers</div></div><div class="phone"><img src="/hero/ride.jpg" alt="AI-generated example"><div class="tags"><span>Variant C</span></div><div class="cap"><small>Ride</small>E-scooters</div></div></div>
     </div>
-    <p class="note">AI video gets better every few months, so the test gets closer to the real thing over time. Every AI shot is labelled.</p>
   </section>
 
-  <section class="slide" aria-label="Slide 6">
+  <section class="slide" aria-label="Marketplace">
+    <div class="split">
+      <div>
+        <div class="k">The marketplace</div>
+        <h2>Offers, applications, bids, invoices.</h2>
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:28px">
+          <div class="card"><b>Detailed offers</b><span>Product, deliverables, deadline, do's and don'ts, usage rights, budget.</span></div>
+          <div class="card"><b>Apply and approve</b><span>Artists apply with a song; the brand approves or declines.</span></div>
+          <div class="card"><b>Bids for premium artists</b><span>Brands bid; the artist sees bids by amount and picks one.</span></div>
+          <div class="card"><b>Invoices</b><span>A PDF for every deal: artist fee, Earcut's fee, total.</span></div>
+        </div>
+      </div>
+      <div><img class="invoice" src="/pitch/invoice.png" alt="Demo invoice generated by Earcut"><p class="note">A demo invoice generated by the app.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Business model">
     <div class="k">Business model</div>
-    <div class="row"><div class="big">%</div><h2 style="margin:0">Earcut takes a small share of each deal.</h2></div>
-    <p class="lead">Artists use Earcut to make their videos. When a brand deal runs through Earcut, we take a small share of it.</p>
+    <div class="row"><div class="big">10%</div><h2 style="margin:0">Earcut takes a small share of each deal.</h2></div>
+    <p class="lead">Artists use Earcut to make their videos. When a brand deal runs through Earcut, the brand pays the artist's fee plus Earcut's share.</p>
+    <div class="grid"><div class="card"><b>Example</b><span>A brand offers €2,000 for 8 videos. The artist gets €2,000; Earcut's fee is €200; the brand pays €2,200.</span></div></div>
   </section>
 
-  <section class="slide" aria-label="Slide 7">
+  <section class="slide" aria-label="How it's built">
     <div class="k">How it's built</div>
     <h2>Real tools, working today.</h2>
     <div class="grid">
       <div class="card"><b>Claude</b><span>Plans the videos, writes openings in English and Romanian, turns lyrics into shot lists, reads artist sites.</span></div>
       <div class="card"><b>Video generation</b><span>Google Veo 3.1 renders AI shots in 9:16 from a shot list written line by line from the lyrics.</span></div>
       <div class="card"><b>Audio</b><span>Beat and section detection; lyrics from timed databases or speech-to-text.</span></div>
-      <div class="card"><b>Rendering</b><span>Remotion: frame-accurate edits in the browser preview and in the final MP4.</span></div>
+      <div class="card"><b>Rendering</b><span>Remotion: frame-accurate edits in the browser preview and in the final MP4 (a 15-second video renders in about 40 seconds).</span></div>
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 8">
+  <section class="slide" aria-label="Next">
     <div class="k">Next</div>
     <h2>From videos to a partnership platform.</h2>
     <div class="grid">
-      <div class="card"><b>Direct publishing</b><span>Post and schedule straight to TikTok, Instagram and YouTube.</span></div>
-      <div class="card"><b>Deals end to end</b><span>Brand approval, payment and reporting inside Earcut.</span></div>
-      <div class="card"><b>More languages</b><span>Beyond English and Romanian, market by market.</span></div>
+      <div class="card"><b>Boost the winner</b><span>Run the best video as an Instagram Partnership ad or a TikTok Spark ad from the brand's own ad account.</span></div>
+      <div class="card"><b>Direct publishing</b><span>Post and schedule straight to Instagram, TikTok and YouTube from the artist's account.</span></div>
+      <div class="card"><b>Deals end to end</b><span>Approval, payment and reporting inside Earcut. More languages, market by market.</span></div>
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 9">
+  <section class="slide" aria-label="Try it">
     <div class="k">Try it</div>
     <h1>earcut.com</h1>
-    <p class="lead">Open the Studio and try it as an artist or as a brand.</p>
+    <p class="lead">Open the Studio and try it as an artist or as a brand owner.</p>
     <a class="cta" href="https://app.earcut.com/">Open Studio →</a>
-    <p class="note">AI-assisted content is labelled in the Studio and in every export.</p>
+    <p class="note">AI-generated content is labelled in the Studio and in every export.</p>
   </section>
 
 </main>
@@ -162,6 +209,7 @@
   let x0 = null;
   addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== i) show(n - 1); });
   show(i);
 </script>
 </body>
