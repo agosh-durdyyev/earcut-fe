@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#222222">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Page not found | Earcut</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #222; color: #dbdad7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
+    main { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    main { flex: 1; display: grid; align-content: center; padding-block: clamp(2.5rem, 8vh, 7rem); }
+    .panel { display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden; border: 1px solid #ffffff1a; border-radius: 1.75rem; background: #1b1b1b; }
+    .copy { padding: clamp(1.5rem, 5vw, 4rem); }
+    .code { margin: 0 0 1rem; color: #a4ca80; font: 600 .85rem ui-monospace, monospace; letter-spacing: .14em; }
+    h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.65rem); line-height: .98; letter-spacing: -.06em; text-wrap: balance; }
+    .detail { max-width: 29ch; margin: 1.25rem 0 1.75rem; color: #bdc0b9; font-size: 1.05rem; line-height: 1.6; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.1rem; }
+    nav a { display: inline-flex; min-height: 44px; align-items: center; border-radius: 100px; font-size: .95rem; font-weight: 650; color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+    nav a:first-child { padding: .65rem 1.15rem; background: #74a54d; color: #151a11; text-decoration: none; }
+    nav a:hover { color: #fff; }
+    nav a:first-child:hover { background: #a4ca80; color: #151a11; }
+    a:focus-visible { outline: 2px solid #a4ca80; outline-offset: 4px; }
+    .signal { display: grid; place-items: center; position: relative; isolation: isolate; min-height: 11rem; overflow: hidden; border-left: 1px solid #ffffff1a; background: radial-gradient(ellipse at 42% 50%, #30452a, #20271e 70%); }
+    .signal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(90deg, transparent 0 39px, #d8f6cd0c 39px 40px), repeating-linear-gradient(0deg, transparent 0 39px, #d8f6cd0c 39px 40px); }
+    .wave { width: 82%; height: clamp(6rem, 18vw, 12rem); display: flex; gap: clamp(3px, .7vw, 9px); align-items: center; justify-content: center; }
+    .wave span { width: 4%; height: var(--level); border-radius: 10px; background: #a4ca80; }
+    .wave span:nth-child(n+12) { background: #6d8c5c; }
+    .wave .cut { height: 1px; width: 16%; background: repeating-linear-gradient(90deg, #a4ca80 0 3px, transparent 3px 7px); }
+    @media (max-width: 42rem) {
+      .panel { grid-template-columns: 1fr; }
+      .signal { border-left: 0; border-top: 1px solid #ffffff1a; }
+      .wave { max-width: 20rem; }
+    }
+    .sitenav{position:sticky;top:12px;z-index:30;width:min(100% - 2rem,72rem);margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 14px 0 12px;border-radius:16px;background:#2b2d29f2;box-shadow:0 8px 30px #0005;outline:1px solid #ffffff1a;font-family:Inter,system-ui,sans-serif}.sitenav img{display:block;height:36px;width:auto}.sitenav nav{display:flex;align-items:center;gap:4px}.sitenav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#dbdad7cc;font-size:14px;text-decoration:none}.sitenav nav a:hover{color:#fff}.sitenav nav a.cta{min-height:40px;background:#74A54D;color:#151a11;font-weight:600}.sitenav nav a.cta:hover{filter:brightness(1.1)}@media(max-width:600px){.sitenav nav a.opt{display:none}}
+  </style>
+</head>
+<body>
+  <header class="sitenav"><a href="/" aria-label="Earcut home"><img src="/brand/logo-light.png" alt="Earcut"></a><nav aria-label="Main"><a class="opt" href="/#how">How it works</a><a class="opt" href="/#looks">Looks</a><a class="cta" href="https://app.earcut.com/">Open Studio</a></nav></header>
+  <main>
+    <section class="panel" aria-labelledby="page-title">
+      <div class="copy">
+        <p class="code">404</p>
+        <h1 id="page-title">Page not found.</h1>
+        <p class="detail">This link may have changed. Head home or pick up in Studio.</p>
+        <nav aria-label="Where to go next">
+          <a href="/">Back to home</a>
+          <a href="https://app.earcut.com/">Open Studio</a>
+        </nav>
+      </div>
+      <div class="signal" aria-hidden="true">
+        <div class="wave">
+          <span style="--level: 18%"></span><span style="--level: 35%"></span><span style="--level: 24%"></span><span style="--level: 59%"></span><span style="--level: 82%"></span><span style="--level: 46%"></span><span style="--level: 68%"></span><span style="--level: 29%"></span><span style="--level: 47%"></span><span style="--level: 17%"></span>
+          <span class="cut"></span>
+          <span style="--level: 13%"></span><span style="--level: 32%"></span><span style="--level: 54%"></span><span style="--level: 37%"></span><span style="--level: 19%"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
