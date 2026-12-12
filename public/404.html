@@ -11,10 +11,7 @@
     :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #222; color: #dbdad7; }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
-    header, main { width: min(100% - 3rem, 68rem); margin-inline: auto; }
-    header { padding-block: 1.5rem; border-bottom: 1px solid #ffffff1a; }
-    header a { display: inline-block; border-radius: .4rem; }
-    header img { display: block; width: auto; height: 3rem; }
+    main { width: min(100% - 3rem, 68rem); margin-inline: auto; }
     main { flex: 1; display: grid; align-content: center; padding-block: clamp(2.5rem, 8vh, 7rem); }
     .panel { display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden; border: 1px solid #ffffff1a; border-radius: 1.75rem; background: #1b1b1b; }
     .copy { padding: clamp(1.5rem, 5vw, 4rem); }
@@ -38,12 +35,11 @@
       .signal { border-left: 0; border-top: 1px solid #ffffff1a; }
       .wave { max-width: 20rem; }
     }
+    .sitenav{position:sticky;top:12px;z-index:30;width:min(100% - 2rem,72rem);margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 14px 0 12px;border-radius:16px;background:#2b2d29f2;box-shadow:0 8px 30px #0005;outline:1px solid #ffffff1a;font-family:Inter,system-ui,sans-serif}.sitenav img{display:block;height:36px;width:auto}.sitenav nav{display:flex;align-items:center;gap:4px}.sitenav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#dbdad7cc;font-size:14px;text-decoration:none}.sitenav nav a:hover{color:#fff}.sitenav nav a.cta{min-height:40px;background:#74A54D;color:#151a11;font-weight:600}.sitenav nav a.cta:hover{filter:brightness(1.1)}@media(max-width:600px){.sitenav nav a.opt{display:none}}
   </style>
 </head>
 <body>
-  <header>
-    <a href="/" aria-label="Earcut home"><img src="/brand/logo.png" alt="Earcut"></a>
-  </header>
+  <header class="sitenav"><a href="/" aria-label="Earcut home"><img src="/brand/logo-light.png" alt="Earcut"></a><nav aria-label="Main"><a class="opt" href="/#how">How it works</a><a class="opt" href="/#looks">Looks</a><a href="https://app.earcut.com/">Sign in</a><a class="cta" href="https://app.earcut.com/">Open Studio</a></nav></header>
   <main>
     <section class="panel" aria-labelledby="page-title">
       <div class="copy">
