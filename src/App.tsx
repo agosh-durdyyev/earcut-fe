@@ -107,7 +107,7 @@ export default function App() {
       <SiteNav />
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
+      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-16 lg:min-h-[calc(100svh-1.5rem)] lg:grid-cols-[1.1fr_1fr] lg:pb-16 lg:pt-12">
         <div>
           <h1 className="rise text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl" style={{ animationDelay: "80ms" }}>
             Short videos built around <span className="text-hot">your song.</span>
@@ -226,7 +226,6 @@ export default function App() {
           </div>
           <div className="flex flex-col gap-2 pt-6 text-sm text-paper/60 sm:flex-row sm:justify-between">
             <span className="shrink-0">© 2026 Earcut</span>
-            <span>Hooks and plans written with Claude (Anthropic). Sample artist and song are fictional.</span>
           </div>
         </div>
       </footer>
