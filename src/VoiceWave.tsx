@@ -40,15 +40,13 @@ const letters = columns.flatMap((column, i) => column.map((letter, j) => {
 export default function VoiceWave() {
   const [phase, setPhase] = useState<Phase>("voice");
   const [origin, setOrigin] = useState({ x: 0.5, y: 0.5, aspect: 2.2 });
-  const ring = useRef<HTMLSpanElement>(null);
 
   const surface = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const field = surface.current;
-    const cursor = ring.current;
     const phrase = field?.querySelector<HTMLElement>(".voice-wave__phrase");
-    if (!field || !cursor || !phrase) return;
+    if (!field || !phrase) return;
 
     const glyphs = Array.from(phrase.querySelectorAll<HTMLElement>(".voice-wave__letter"),
       node => ({ node, x: 0, y: 0 }));
@@ -124,13 +122,10 @@ export default function VoiceWave() {
     function move(event: PointerEvent) {
       if (event.pointerType === "touch") return;
       pointer = { x: event.clientX, y: event.clientY };
-      cursor!.style.translate = `${event.offsetX}px ${event.offsetY}px`;
-      cursor!.hidden = false;
       wake();
     }
     function leave() {
       pointer = null;
-      cursor!.hidden = true;
       wake();
     }
 
@@ -216,7 +211,6 @@ export default function VoiceWave() {
           );
         })}
       </span>
-      <span className="voice-wave__cursor" ref={ring} hidden aria-hidden="true" />
     </button>
   );
 }
