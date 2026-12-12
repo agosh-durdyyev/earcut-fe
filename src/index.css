@@ -104,3 +104,45 @@ html[data-theme="light"] .reel { --color-white: #ffffff; --color-paper: #dbdad7;
 @media (prefers-reduced-motion: reduce) {
   .liquid-pointer { display: none; }
 }
+
+/* Hero demo (Studio walkthrough). Colours are fixed: it's a picture of the dark app in both themes. */
+html[data-theme="light"] .demo-app { --color-white: #ffffff; }
+.demo-app { --ease-o: cubic-bezier(.16,1,.3,1); --ease-io: cubic-bezier(.86,0,.07,1); }
+@keyframes d-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes d-pop { from { opacity: 0; transform: translateY(24px) scale(.94) } to { opacity: 1; transform: none } }
+@keyframes d-bar { from { transform: scaleY(.05); opacity: .2 } to { transform: none; opacity: 1 } }
+@keyframes d-hook { 0% { opacity: 0; transform: scaleX(.2) } 100% { opacity: 1; transform: none } }
+@keyframes d-clip { 0% { opacity: 0; transform: translateY(-18px) scale(.9) } 70% { transform: translateY(2px) } 100% { opacity: 1; transform: none } }
+@keyframes d-play { from { left: .5rem } to { left: calc(100% - .5rem) } }
+@keyframes d-type { from { max-width: 0 } to { max-width: 100% } }
+@keyframes d-progress { from { width: 0 } to { width: 100% } }
+@keyframes d-cursor { 0% { opacity: 0; transform: translate(140px, 110px) } 15% { opacity: 1 } 70% { transform: translate(0, 0) } 80% { transform: translate(0, 0) scale(.8) } 100% { opacity: 1; transform: translate(0, 0) } }
+@keyframes d-accept-a { to { opacity: 0; transform: translateY(-100%) } }
+@keyframes d-accept-b { from { opacity: 0; transform: translateY(100%) } to { opacity: 1; transform: none } }
+@keyframes d-flash { 0%, 100% { box-shadow: 0 0 0 0 #74A54D00 } 40% { box-shadow: 0 0 0 8px #74A54D55 } }
+.d-in { animation: d-in .6s var(--ease-o) both; }
+.d-pop { animation: d-pop .8s var(--ease-o) both; }
+.d-bar { transform-origin: center; animation: d-bar .5s var(--ease-o) both; }
+.d-hook { transform-origin: left; animation: d-hook .9s var(--ease-io) 1.3s both; }
+.d-grid { animation: d-in .6s var(--ease-o) 1s both; }
+.d-clip { animation: d-clip .45s var(--ease-o) both; }
+.d-playhead { animation: d-play 2.4s linear .3s both; }
+.d-type { display: inline-block; animation: d-type .9s steps(24, end) both; }
+.d-progress { animation-name: d-progress; animation-timing-function: linear; animation-fill-mode: both; }
+.d-cursor { margin: -2px 0 0 -2px; animation: d-cursor 1.7s var(--ease-io) 1.1s both; }
+.d-accept { animation: d-flash .7s ease-out 2.5s both; }
+.d-accept-a { display: block; animation: d-accept-a .35s var(--ease-io) 2.45s both; }
+.d-accept-b { animation: d-accept-b .35s var(--ease-io) 2.45s both; }
+.d-paused * { animation-play-state: paused !important; }
+
+/* Headline word swap */
+@keyframes word-in { from { transform: translateY(105%) } to { transform: none } }
+.word-swap { display: inline-grid; justify-items: start; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.word-swap > span { grid-area: 1 / 1; animation: word-in .8s cubic-bezier(.86,0,.07,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d-in, .d-pop, .d-bar, .d-hook, .d-grid, .d-clip, .d-type, .d-cursor, .d-accept, .d-accept-a, .d-accept-b, .word-swap > span { animation: none; }
+  .d-playhead { animation: none; left: 60%; }
+  .d-progress { animation: none; width: 100%; }
+  .d-accept-a { opacity: 0; } .d-accept-b { opacity: 1; transform: none; }
+}
