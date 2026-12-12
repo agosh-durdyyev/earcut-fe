@@ -88,6 +88,7 @@ function SiteNav() {
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
           <a href="#how" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">How it works</a>
           <a href="#looks" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">Looks</a>
+          <a href="#brands" className="hidden min-h-11 items-center rounded-lg px-3 text-sm text-paper/80 hover:text-paper focus-visible:outline-2 focus-visible:outline-hot sm:flex">For brands</a>
           <a href={STUDIO_URL} className="flex min-h-10 items-center rounded-xl bg-hot px-4 text-sm font-semibold text-ink hover:brightness-110 focus-visible:outline-2 focus-visible:outline-paper">Open Studio</a>
         </nav>
       </div>
@@ -117,7 +118,7 @@ export default function App() {
             </a>
             <a href="#how" className="font-medium text-paper/70 hover:text-paper">See how it works</a>
           </div>
-          <p className="mt-6 text-sm text-paper/60">Start with an audio file, the music video or a SoundCloud link.</p>
+          <p className="mt-6 text-sm text-paper/60">Start with an audio file, the music video or a SoundCloud link. Brands can sponsor the videos too.</p>
         </div>
 
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
@@ -175,6 +176,26 @@ export default function App() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-vio">Ask the agent</p>
           <h3 className="mt-3 text-3xl font-black tracking-tight">Say it in plain words.</h3>
           <p className="mt-4 leading-relaxed text-paper/65">“Make it more cinematic.” “Show the sea.” “Write three Romanian openings for the chorus.” The agent changes the videos for you.</p>
+        </div>
+      </section>
+
+      {/* Brand partners */}
+      <section id="brands" className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="grid gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-transparent p-8 md:grid-cols-[1.2fr_1fr] md:p-12">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">Brand partners</p>
+            <h2 className="mt-3 text-4xl font-black tracking-tight">Brands meet artists here.</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-paper/65">A brand posts an offer: the product, a short brief, a budget. An artist accepts it for a song, and Earcut makes the videos with the product in them. Every post is marked as a paid partnership.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={STUDIO_URL} className="rounded-full bg-hot px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5">Post an offer →</a>
+              <a href={STUDIO_URL} className="rounded-full px-6 py-3 font-semibold text-paper/80 ring-1 ring-white/20 hover:text-paper">See offers as an artist</a>
+            </div>
+          </div>
+          <ol className="space-y-4 self-center text-sm">
+            {["Brand posts the product, brief and budget", "Artist accepts it for one of their songs", "Earcut makes the videos: product on screen, #ad in captions", "Both review, then the artist posts"].map((t, i) => (
+              <li key={t} className="flex gap-3"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/10 font-mono text-xs">{i + 1}</span><span className="pt-1 text-paper/80">{t}</span></li>
+            ))}
+          </ol>
         </div>
       </section>
 
