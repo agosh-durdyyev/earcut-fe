@@ -1,5 +1,6 @@
 import type React from "react";
 import VoiceWave from "./VoiceWave";
+import LiquidPointer from "./LiquidPointer";
 
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 
@@ -91,6 +92,7 @@ function SiteNav() {
 export default function App() {
   return (
     <div className="min-h-screen">
+      <LiquidPointer />
       <SiteNav />
 
       {/* Hero */}
