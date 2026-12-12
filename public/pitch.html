@@ -47,6 +47,7 @@
   .phone img, .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .phone .tags { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
   .phone .tags span { background: #0009; color: #fff; font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 6px; }
+  .phone .tags .ai-generated { align-self: center; background: #36271fd9; color: #f4dfc8; font-size: 8px; font-weight: 500; padding: 1px 5px; border-radius: 999px; }
   .phone .cap { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #fff; color: #111; border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 700; }
   .phone .cap small { display: block; font-size: 9px; color: #777; text-transform: uppercase; letter-spacing: .08em; }
   .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
@@ -68,10 +69,10 @@
       <div>
         <div class="k">Earcut</div>
         <h1>Short videos built around <span class="accent">your song.</span></h1>
-        <p class="lead">Earcut turns a song into short videos for TikTok, Reels and Shorts, and lets brands and artists make paid partnerships out of them.</p>
+        <p class="lead">Brands post video offers to artists. Once they agree on a deal, Earcut turns the song and the product into short videos for TikTok, Reels and Shorts.</p>
         <p class="note"><b>Why "Earcut":</b> the ear is the part of a song that catches you; the cut is the edit. Like the ear-clipping algorithm that slices a complex shape into simple triangles, Earcut slices a song into short pieces people stop for.</p>
       </div>
-      <div class="media"><div class="phone"><video src="/hero/fireworks.mp4" poster="/hero/fireworks.jpg" autoplay muted loop playsinline></video><div class="tags"><span>AI shots</span><span>AI-generated</span></div></div><div class="phone"><img src="/hero/fizz.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span>AI-generated</span></div><div class="cap"><small>Fizz & Co</small>Sparkling Lime</div></div><div class="phone"><video src="/hero/crowd.mp4" poster="/hero/crowd.jpg" autoplay muted loop playsinline></video><div class="tags"><span>AI shots</span><span>AI-generated</span></div></div></div>
+      <div class="media"><div class="phone"><video src="/hero/fireworks.mp4" poster="/hero/fireworks.jpg" autoplay muted loop playsinline></video><div class="tags"><span>AI shots</span><span class="ai-generated">AI-generated</span></div></div><div class="phone"><img src="/hero/fizz.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span class="ai-generated">AI-generated</span></div><div class="cap"><small>Fizz & Co</small>Sparkling Lime</div></div><div class="phone"><video src="/hero/crowd.mp4" poster="/hero/crowd.jpg" autoplay muted loop playsinline></video><div class="tags"><span>AI shots</span><span class="ai-generated">AI-generated</span></div></div></div>
     </div>
   </section>
 
@@ -87,8 +88,8 @@
 
   <section class="slide" aria-label="What Earcut does">
     <div class="k">What Earcut does</div>
-    <h2>One song in. A set of finished videos out.</h2>
-    <div class="flow"><span class="step">Add your song</span><span class="arrow">→</span><span class="step">Pick the footage</span><span class="arrow">→</span><span class="step">Get videos</span><span class="arrow">→</span><span class="step">Edit and post</span></div>
+    <h2>An accepted offer becomes a paid campaign.</h2>
+    <div class="flow"><span class="step">Add your song</span><span class="arrow">→</span><span class="step">Accept a brand offer</span><span class="arrow">→</span><span class="step">Get videos</span><span class="arrow">→</span><span class="step">Edit and post</span></div>
     <div class="grid">
       <div class="card"><span class="num">01</span><b>Finds the strongest sections</b><span>Add a track or its music video. Earcut reads the beat, picks the best moments and gets timed lyrics.</span></div>
       <div class="card"><span class="num">02</span><b>Writes the openings</b><span>Opening lines in English and Romanian, plus a look: type, colour grade and cutting pace.</span></div>
@@ -114,10 +115,10 @@
       <div>
         <div class="k">Brand partners</div>
         <h2>Brands meet artists here.</h2>
-        <div class="flow"><span class="step">Brand posts an offer</span><span class="arrow">→</span><span class="step">Artist applies with a song</span><span class="arrow">→</span><span class="step">Videos with the product</span></div>
+        <div class="flow"><span class="step">Brand posts an offer</span><span class="arrow">→</span><span class="step">Artist and brand agree</span><span class="arrow">→</span><span class="step">Videos with the product</span></div>
         <p class="lead">Every video is marked as a paid partnership: a tag on screen and #ad in the caption. The brand's call to action closes the video.</p>
       </div>
-      <div class="media"><div class="phone"><img src="/hero/velour.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span>AI-generated</span></div><div class="cap"><small>Velour</small>Glow lipstick</div></div><div class="phone"><img src="/hero/lumen.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span>AI-generated</span></div><div class="cap"><small>Lumen</small>Shot on Lumen X</div></div></div>
+      <div class="media"><div class="phone"><img src="/hero/velour.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span class="ai-generated">AI-generated</span></div><div class="cap"><small>Velour</small>Glow lipstick</div></div><div class="phone"><img src="/hero/lumen.jpg" alt="AI-generated example"><div class="tags"><span>Paid partnership</span><span class="ai-generated">AI-generated</span></div><div class="cap"><small>Lumen</small>Shot on Lumen X</div></div></div>
     </div>
     <p class="note">AI-generated examples. Fictional artists and brands.</p>
   </section>
@@ -153,7 +154,7 @@
   <section class="slide" aria-label="Business model">
     <div class="k">Business model</div>
     <div class="row"><div class="big">10%</div><h2 style="margin:0">Earcut takes a small share of each deal.</h2></div>
-    <p class="lead">Artists use Earcut to make their videos. When a brand deal runs through Earcut, the brand pays the artist's fee plus Earcut's share.</p>
+    <p class="lead">Every campaign starts with an accepted brand offer. The brand pays the artist's fee plus Earcut's share.</p>
     <div class="grid"><div class="card"><b>Example</b><span>A brand offers €2,000 for 8 videos. The artist gets €2,000; Earcut's fee is €200; the brand pays €2,200.</span></div></div>
   </section>
 

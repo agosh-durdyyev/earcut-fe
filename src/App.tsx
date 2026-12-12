@@ -4,19 +4,20 @@ import LiquidPointer from "./LiquidPointer";
 import { ThemeToggle } from "./ThemeToggle";
 
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
+const DEMO_AI_LABEL = "absolute left-2 rounded-full bg-[#36271f]/85 px-1.5 py-px text-[7px] font-medium leading-3 text-[#f4dfc8]";
 
 const steps = [
-  { n: "01", title: "Add your song", body: "Upload the audio or the music video, or paste a SoundCloud link. Earcut reads the tempo and beat and picks a section to cut around." },
-  { n: "02", title: "Pick the footage", body: "AI shots written from your lyrics, your music video, or your own clips. Earcut picks the look and the cutting pace to fit the song." },
-  { n: "03", title: "Get video drafts", body: "Review short videos with on-screen lyrics, footage cut to the beat, and opening lines you can rewrite." },
-  { n: "04", title: "Edit and post", body: "Move the hook, drag the cuts, swap a clip, rewrite a line. Download the MP4s or put them on the calendar." },
+  { n: "01", title: "Find a brand offer", body: "Review the product, creative brief, deliverables and budget." },
+  { n: "02", title: "Agree on the deal", body: "Pick a released song and accept a direct bid, or apply to an open offer for the brand to approve." },
+  { n: "03", title: "Get campaign drafts", body: "Once the deal is accepted, Earcut cuts footage to your song and adds the brand's product." },
+  { n: "04", title: "Post and get paid", body: "Set your campaign dates, export the videos and post them as paid partnerships. Boosting is optional." },
 ];
 
 const useCases: { title: string; who: string; body: string; poster: string; video?: string }[] = [
-  { title: "Release videos", who: "for artists", body: "Add the song. Earcut finds the strongest sections, writes a shot list from the lyrics, generates the shots and cuts them on the beat.", poster: "/hero/crowd.jpg", video: "/hero/crowd.mp4" },
-  { title: "Music video cutdowns", who: "for artists and labels", body: "Upload the official music video. Earcut picks the best moments and cuts vertical shorts in sync with the singing.", poster: "/hero/fireworks.jpg", video: "/hero/fireworks.mp4" },
+  { title: "AI shots from your lyrics", who: "for artists", body: "Earcut writes a shot list from the lyrics, generates the shots and cuts them to the beat for the campaign.", poster: "/hero/crowd.jpg", video: "/hero/crowd.mp4" },
+  { title: "Music video cutdowns", who: "for artists and labels", body: "Use the official music video as footage for your paid partnership. The cuts stay in sync with the singing.", poster: "/hero/fireworks.jpg", video: "/hero/fireworks.mp4" },
   { title: "Brand tests", who: "for brand owners", body: "Put two or three products in front of the same artist's audience before paying for a shoot. Every video is marked as a paid partnership.", poster: "/hero/velour.jpg" },
-  { title: "Your own footage", who: "for artists", body: "Drop phone clips from shows and backstage. Earcut edits them to the beat and adds the opening line.", poster: "/hero/sunline.jpg" },
+  { title: "Your own footage", who: "for artists", body: "Use clips from shows and backstage. Earcut cuts them to the beat and adds the campaign's opening line.", poster: "/hero/sunline.jpg" },
 ];
 
 // Hero reels: what Earcut makes today. Song videos cut from AI shots, and brand-partnership videos.
@@ -52,7 +53,7 @@ function Phone({ t, delay }: { t: Tile; delay: number }) {
         {tk ? <span><span className="text-white/60">Following</span><span className="mx-1.5 text-white/40">|</span><span className="border-b border-white pb-px">For You</span></span>
           : <span className="absolute left-2.5 text-[11px] font-bold">Reels</span>}
       </div>
-      <span className="absolute left-2 top-6 rounded-full bg-black/55 px-1.5 py-0.5 text-[8px] font-semibold text-white">AI-generated</span>
+      <span className={`${DEMO_AI_LABEL} top-6`}>AI-generated</span>
 
       <p className="absolute left-3 right-8 top-[28%] text-center text-[14px] font-extrabold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:text-[16px]">{t.hook}</p>
 
@@ -121,8 +122,7 @@ export default function App() {
             Short videos where <span className="text-hot">brands meet artists.</span>
           </h1>
           <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-paper/70" style={{ animationDelay: "160ms" }}>
-            Brands post offers. Artists apply with their songs. Earcut makes the videos: the song, the product and AI shots
-            cut on the beat, every one marked as a paid partnership.
+            Brands post video offers. Once an artist and brand agree on a deal, Earcut makes short videos with the artist's song and the brand's product.
           </p>
           <div className="rise mt-9 flex flex-wrap items-center gap-4" style={{ animationDelay: "240ms" }}>
             <a href={`${STUDIO_URL}/?as=artist`} className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-hot/70 transition hover:-translate-y-0.5">
@@ -132,7 +132,6 @@ export default function App() {
               I'm a brand owner
             </a>
           </div>
-          <p className="mt-6 text-sm text-paper/60">Artists also make release videos from their own songs, music videos and clips.</p>
         </div>
 
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
@@ -148,7 +147,7 @@ export default function App() {
       <section id="how" className="border-t border-white/10 bg-paper text-ink">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">How it works</p>
-          <h2 className="mt-3 max-w-2xl text-4xl font-black tracking-tight sm:text-5xl">From one song to a feed full of videos.</h2>
+          <h2 className="mt-3 max-w-2xl text-4xl font-black tracking-tight sm:text-5xl">From a brand offer to a paid partnership.</h2>
           <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s) => (
               <div key={s.n} className="border-t-2 border-ink pt-6">
@@ -164,7 +163,7 @@ export default function App() {
       {/* Use cases */}
       <section id="use-cases" className="mx-auto max-w-6xl px-6 py-24">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">What you can make</p>
-        <h2 className="mt-3 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">One song, four kinds of video.</h2>
+        <h2 className="mt-3 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">What goes into a campaign video.</h2>
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {useCases.map((u) => (
             <article key={u.title} className="group grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] sm:grid-cols-[160px_1fr]">
@@ -172,7 +171,7 @@ export default function App() {
                 {u.video
                   ? <video src={u.video} poster={u.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
                   : <img src={u.poster} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />}
-                <span className="absolute left-2 top-2 rounded-full bg-black/55 px-1.5 py-0.5 text-[9px] font-semibold text-white">AI-generated</span>
+                <span className={`${DEMO_AI_LABEL} top-2`}>AI-generated</span>
               </div>
               <div className="flex flex-col justify-center p-6">
                 <p className="font-mono text-xs text-paper/45">{u.who}</p>
@@ -204,15 +203,15 @@ export default function App() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">Brand partners</p>
             <h2 className="mt-3 text-4xl font-black tracking-tight">Brands meet artists here.</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-paper/65">A brand posts an offer: the product, a short brief, a budget. An artist accepts it for a song, and Earcut makes the videos with the product in them. Every post is marked as a paid partnership.</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-paper/65">Post an open offer and approve an application, or send a bid directly to an artist. Once the deal is accepted, Earcut makes videos with your product and marks them as paid partnerships.</p>
             <p className="mt-3 text-sm text-paper/50">How Earcut earns: a small percentage of each brand deal.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={`${STUDIO_URL}/?as=brand`} className="rounded-full bg-hot px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5">Post an offer →</a>
-              <a href={STUDIO_URL} className="rounded-full px-6 py-3 font-semibold text-paper/80 ring-1 ring-white/20 hover:text-paper">See offers as an artist</a>
+              <a href={`${STUDIO_URL}/?as=artist`} className="rounded-full px-6 py-3 font-semibold text-paper/80 ring-1 ring-white/20 hover:text-paper">See offers as an artist</a>
             </div>
           </div>
           <ol className="space-y-4 self-center text-sm">
-            {["Brand posts the product, brief and budget", "Artist accepts it for one of their songs", "Earcut makes the videos: product on screen, #ad in captions", "Both review, then the artist posts"].map((t, i) => (
+            {["Brand posts the product, brief and budget", "Artist accepts a bid or the brand approves their application", "Earcut makes the videos with the product on screen and #ad in captions", "The artist reviews and posts"].map((t, i) => (
               <li key={t} className="flex gap-3"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/10 font-mono text-xs">{i + 1}</span><span className="pt-1 text-paper/80">{t}</span></li>
             ))}
           </ol>
@@ -221,8 +220,8 @@ export default function App() {
 
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-6 pb-28 text-center">
-        <h2 className="text-4xl font-black tracking-tight sm:text-6xl">Your next release deserves<br />more than one video.</h2>
-        <a href={STUDIO_URL} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-ink transition hover:-translate-y-0.5">Add your song →</a>
+        <h2 className="text-4xl font-black tracking-tight sm:text-6xl">Find a brand offer for your song.</h2>
+        <a href={`${STUDIO_URL}/?as=artist`} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-ink transition hover:-translate-y-0.5">See brand offers →</a>
       </section>
 
       <footer className="bg-[#151714]">
