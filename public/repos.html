@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Source code · Earcut</title>
+<meta name="description" content="Earcut's three public GitHub repositories: the landing site, the Studio and the API.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#222222; --panel:#2b2d29; --paper:#DBDAD7; --muted:#9c9a94; --leaf:#74A54D; --leaf2:#a4ca80; --line:#ffffff1a; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--paper); font:17px/1.6 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  :focus-visible { outline:2px solid var(--leaf2); outline-offset:3px; border-radius:8px; }
+
+  .sitenav { position:sticky; top:12px; z-index:30; width:min(100% - 2rem,72rem); margin:12px auto 0; display:flex; align-items:center; justify-content:space-between; min-height:56px; padding:0 14px 0 12px; border-radius:16px; background:#2b2d29f2; box-shadow:0 8px 30px #0005; outline:1px solid #ffffff1a; }
+  .sitenav img { display:block; height:36px; width:auto; }
+  .sitenav nav { display:flex; align-items:center; gap:4px; }
+  .sitenav nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border-radius:10px; color:#dbdad7cc; font-size:14px; }
+  .sitenav nav a:hover { color:#fff; }
+  .sitenav nav a.cta { min-height:40px; background:var(--leaf); color:#151a11; font-weight:600; }
+  .sitenav nav a.cta:hover { filter:brightness(1.1); }
+  @media (max-width:600px) { .sitenav nav a.opt { display:none; } }
+
+  main { width:min(100% - 2.5rem,56rem); margin:0 auto; padding:72px 0 96px; }
+  .k { font:600 13px/1 Inter; letter-spacing:.22em; text-transform:uppercase; color:var(--leaf); }
+  h1 { font-size:clamp(56px,11vw,120px); line-height:.92; letter-spacing:-.045em; margin:18px 0 0; font-weight:900; }
+  h1 span { color:var(--leaf); }
+  .lead { font-size:clamp(18px,2vw,22px); color:#c6c5c1; max-width:44ch; margin:22px 0 0; }
+  .serif { font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400; }
+
+  .team { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .member { display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:8px 20px 8px 8px; font-weight:600; }
+  .member i { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--leaf); color:#151a11; font-style:normal; font-weight:800; }
+  .member small { display:block; color:var(--muted); font-weight:500; font-size:12px; letter-spacing:.08em; text-transform:uppercase; line-height:1.2; }
+
+  h2 { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:64px 0 16px; }
+  .list { display:grid; gap:12px; }
+  .link { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:18px; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:20px 22px; min-height:84px; transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+  .link:hover { transform:translateY(-2px); border-color:#74a54d88; background:#30332e; }
+  .link .ico { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:#74a54d22; color:var(--leaf2); }
+  .link .ico svg { width:24px; height:24px; }
+  .link b { display:block; font-size:19px; line-height:1.25; }
+  .link span.d { display:block; color:var(--muted); font-size:15px; line-height:1.4; margin-top:2px; }
+  .link .go { color:var(--leaf); font-size:22px; font-weight:700; transition:transform .2s ease; }
+  .link:hover .go { transform:translate(3px,-3px); }
+  .link.main { background:var(--leaf); border-color:var(--leaf); color:#151a11; }
+  .link.main .ico { background:#151a1118; color:#151a11; }
+  .link.main span.d { color:#151a11b3; }
+  .link.main .go { color:#151a11; }
+  .link.main:hover { filter:brightness(1.08); background:var(--leaf); }
+
+  .note { margin-top:28px; color:var(--muted); font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:28px 20px; text-align:center; color:var(--muted); font-size:14px; }
+  footer a { text-decoration:underline; }
+  @media (max-width:520px) { main { padding-top:48px; } .link { padding:16px; gap:14px; } .link .ico { width:42px; height:42px; } }
+  @media (prefers-reduced-motion:reduce) { .link,.link .go { transition:none; } html { scroll-behavior:auto; } }
+</style>
+<script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"></head>
+<body>
+<header class="sitenav"><a href="/" aria-label="Earcut home"><img src="/brand/logo-light.png" alt="Earcut"></a><nav aria-label="Main"><a class="opt" href="/pitch">Pitch</a><a class="opt" href="/#how">How it works</a><a class="cta" href="https://app.earcut.com/">Open Studio</a></nav></header>
+
+<main>
+  <p class="k">Source code</p>
+  <h1>The <span>repos</span></h1>
+  <p class="lead">Earcut is three public repositories on GitHub. <span class="serif">Each README tells how we built it.</span></p>
+
+  <h2>Repositories</h2>
+  <div class="list">
+    <a class="link main" href="https://github.com/agosh-durdyyev/earcut-be" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+      <span><b>earcut-be</b><span class="d">API and AI engine: song analysis, Claude agent, Higgsfield ads, brand deals. Hono, TypeScript, PostgreSQL on Railway.</span></span><span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="link" href="https://github.com/agosh-durdyyev/earcut-dashboard" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+      <span><b>earcut-dashboard</b><span class="d">Earcut Studio at app.earcut.com: songs, deals, AI ads, schedule. React 19, Vite, Tailwind on Vercel.</span></span><span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="link" href="https://github.com/agosh-durdyyev/earcut-fe" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+      <span><b>earcut-fe</b><span class="d">earcut.com: landing site, pitch deck, architecture page. React, Vite, Tailwind on Vercel.</span></span><span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <h2>Also</h2>
+  <div class="list">
+    <a class="link" href="/architecture">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></span>
+      <span><b>Architecture</b><span class="d">How it fits together, every box linked to the code</span></span><span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="link" href="https://github.com/agosh-durdyyev" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+      <span><b>GitHub profile</b><span class="d">github.com/agosh-durdyyev</span></span><span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</main>
+
+<footer>© 2026 Earcut · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+</body>
+</html>
