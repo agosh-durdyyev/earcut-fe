@@ -1,9 +1,8 @@
-import VoiceWave from "./VoiceWave";
-import LiquidPointer from "./LiquidPointer";
-
-import { ThemeToggle } from "./ThemeToggle";
-import HeroDemo from "./HeroDemo";
 import { useEffect, useState } from "react";
+import HeroDemo from "./HeroDemo";
+import SignatureFooter from "./SignatureFooter";
+import LiquidPointer from "./LiquidPointer";
+import { ThemeToggle } from "./ThemeToggle";
 
 const STUDIO_URL = import.meta.env.VITE_STUDIO_URL ?? "http://localhost:5173";
 const DEMO_AI_LABEL = "absolute left-2 rounded-full bg-[#36271f]/85 px-1.5 py-px text-[7px] font-medium leading-3 text-[#f4dfc8]";
@@ -185,25 +184,7 @@ export default function App() {
         <a href={`${STUDIO_URL}/?as=artist`} className="mt-10 inline-block rounded-full bg-hot px-8 py-4 text-lg font-semibold text-ink transition hover:-translate-y-0.5">See brand offers →</a>
       </section>
 
-      <footer className="bg-[#151714]">
-        <div className="mx-auto max-w-6xl px-6 pt-12 pb-7 sm:pt-16">
-          <div className="grid items-center gap-8 pb-9 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] md:gap-14">
-            <VoiceWave />
-            <div className="space-y-5">
-              <a href="/" aria-label="Earcut home" className="inline-block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hot"><img src="/brand/logo.png" alt="Earcut" className="h-12 w-auto" /></a>
-              <nav aria-label="Footer" className="grid max-w-sm grid-cols-2 gap-x-4 text-sm text-paper/75">
-                <a href={STUDIO_URL} className="flex min-h-11 items-center gap-2 rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">Open Studio <span aria-hidden="true">↗</span></a>
-                <a href="#how" className="flex min-h-11 items-center rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">How it works</a>
-                <a href="/privacy" className="flex min-h-11 items-center rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">Privacy</a>
-                <a href="/terms" className="flex min-h-11 items-center rounded hover:text-paper focus-visible:outline-2 focus-visible:outline-hot">Terms</a>
-              </nav>
-            </div>
-          </div>
-          <div className="flex flex-col gap-2 pt-6 text-sm text-paper/60 sm:flex-row sm:justify-between">
-            <span className="shrink-0">© 2026 Earcut</span>
-          </div>
-        </div>
-      </footer>
+      <SignatureFooter />
     </div>
   );
 }
