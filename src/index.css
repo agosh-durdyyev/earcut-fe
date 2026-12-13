@@ -136,7 +136,7 @@ html[data-theme="light"] .demo-app { --color-white: #ffffff; }
 
 /* Headline word swap */
 @keyframes word-in { from { transform: translateY(105%) } to { transform: none } }
-.word-swap { display: inline-grid; justify-items: start; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.word-swap { display: inline-grid; justify-items: start; overflow: clip; vertical-align: baseline; padding-bottom: .08em; }
 .word-swap > span { grid-area: 1 / 1; animation: word-in .8s cubic-bezier(.86,0,.07,1) both; }
 
 @media (prefers-reduced-motion: reduce) {
