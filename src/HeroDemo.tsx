@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 
 // Animated Studio walkthrough for the hero. Every name, brand and number here is fictional demo data.
 // Each scene replays its CSS animations on mount (key={step}); the active tab's progress bar ending advances the demo.
@@ -221,13 +221,35 @@ const SCENES = [OfferScene, AnalyzeScene, CutScene, PostScene];
 
 export default function HeroDemo() {
   const [step, setStep] = useState(0);
+  const [focused, setFocused] = useState(false);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const id = useId();
+  const panelId = `${id}-panel`;
   const Scene = SCENES[step];
   const next = () => setStep((s) => (s + 1) % STEPS.length);
+
+  function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let destination: number;
+    switch (event.key) {
+      case "ArrowRight": destination = (index + 1) % STEPS.length; break;
+      case "ArrowLeft": destination = (index + STEPS.length - 1) % STEPS.length; break;
+      case "Home": destination = 0; break;
+      case "End": destination = STEPS.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setStep(destination);
+    tabs.current[destination]?.focus();
+  }
 
   return (
     <div
       className="demo-app rise relative mx-auto w-full max-w-5xl"
       style={ms(320)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
     >
       <div className="absolute -inset-x-10 -inset-y-6 -z-10 rounded-[3rem] bg-[#74A54D]/15 blur-3xl" aria-hidden />
 
@@ -236,8 +258,14 @@ export default function HeroDemo() {
         {STEPS.map((s, i) => (
           <button
             key={s.id}
+            type="button"
+            ref={(node) => { tabs.current[i] = node; }}
+            id={`${id}-tab-${s.id}`}
             role="tab"
             aria-selected={i === step}
+            aria-controls={panelId}
+            tabIndex={i === step ? 0 : -1}
+            onKeyDown={(event) => navigateTabs(event, i)}
             onClick={() => setStep(i)}
             className={`group min-h-11 text-left text-[11px] font-semibold transition-colors sm:text-[13px] ${i === step ? "text-white" : "text-white/45 hover:text-white/75"}`}
           >
@@ -247,7 +275,7 @@ export default function HeroDemo() {
                 <span
                   key={step}
                   className="d-progress absolute inset-y-0 left-0 bg-[#74A54D]"
-                  style={{ animationDuration: `${STEP_MS}ms` }}
+                  style={{ animationDuration: `${STEP_MS}ms`, animationPlayState: focused ? "paused" : "running" }}
                   onAnimationEnd={next}
                 />
               )}
@@ -265,7 +293,7 @@ export default function HeroDemo() {
         </div>
         <div className="flex h-[400px]">
           <Rail step={step} />
-          <div key={step} className="min-w-0 flex-1" aria-live="polite">
+          <div key={step} id={panelId} role="tabpanel" aria-labelledby={`${id}-tab-${STEPS[step].id}`} tabIndex={0} className="min-w-0 flex-1" aria-live="polite">
             <Scene />
           </div>
         </div>
