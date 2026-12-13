@@ -35,3 +35,8 @@
 }
 
 .signature-stage .voice-wave__letter[hidden] { display: none; }
+
+/* The return follows a continuous orbit on the browser animation timeline. */
+.signature-stage .voice-wave[data-phase="returning"] .voice-wave__letter {
+  transition: none;
+}

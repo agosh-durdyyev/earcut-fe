@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 
 // Half-heights trace one phrase, with quiet gaps between its syllables.
 const peaks = [
@@ -53,6 +53,19 @@ const signatureLetters = Array.from("EARCUT", (glyph, i) => ({
   rotation: (sample(i + 1013) - 0.5) * 48, brand: true, mobileSkip: false,
 }));
 const allLetters = [...letters, ...signatureLetters];
+const RETURN_DURATION = 3100;
+const RETURN_STAGGER = 280;
+
+// Sample the continuous curve once; the browser interpolates transforms on its
+// animation timeline, without running a JavaScript loop for hundreds of letters.
+const returnCurve = Array.from({ length: 97 }, (_, index) => {
+  const t = index / 96;
+  return {
+    t,
+    remaining: 1 - t ** 3 * (10 - 15 * t + 6 * t ** 2),
+    envelope: Math.sin(Math.PI * t) ** 2,
+  };
+});
 
 export default function SignatureWave() {
   const [phase, setPhase] = useState<Phase>("voice");
@@ -245,12 +258,53 @@ export default function SignatureWave() {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (phase !== "returning") return;
+    const field = surface.current;
+    const phrase = field?.querySelector<HTMLElement>(".voice-wave__phrase");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!phrase || reduced.matches) return;
+    const { width, height } = phrase.getBoundingClientRect();
+    const animations = Array.from(phrase.querySelectorAll<HTMLElement>(".voice-wave__letter")).flatMap((node, index) => {
+      if (node.hidden) return [];
+      const letter = allLetters[index];
+      const startX = parseFloat(node.style.getPropertyValue("--scatter-x")) * width / 100;
+      const startY = (letter.restY - letter.y) * height;
+      const homeX = parseFloat(node.style.getPropertyValue("--home-x")) * width / 100;
+      const direction = letter.drift < 0 ? -1 : 1;
+      const turns = 1.65 + letter.spread * 0.5;
+      // Narrow the orbit at the edges so even the outer glyphs stay in view.
+      const roomX = Math.max(0, Math.min(homeX, homeX + startX, width - homeX, width - homeX - startX) - node.offsetWidth / 2);
+      const radiusX = Math.min(width * (letter.brand ? 0.045 : 0.065 + letter.spread * 0.035), roomX * 0.8);
+      const radiusY = height * (letter.brand ? 0.11 : 0.12 + letter.spread * 0.07);
+      const keyframes = returnCurve.map(({ t, remaining, envelope }) => {
+        const angle = direction * t * Math.PI * 2 * turns;
+        const x = startX * remaining + Math.sin(angle) * radiusX * envelope;
+        const y = startY * remaining + Math.cos(angle) * radiusY * envelope;
+        const tilt = letter.rotation * 1.5 * remaining + Math.sin(angle) * (letter.brand ? 5 : 12) * envelope;
+        return { offset: t, transform: `translate(-50%, -50%) translate(${x.toFixed(3)}px, ${y.toFixed(3)}px) rotate(${tilt.toFixed(3)}deg)` };
+      });
+      return [node.animate(keyframes, {
+        duration: RETURN_DURATION - letter.spread * 360,
+        delay: letter.x * 240 + letter.spread * 40,
+        easing: "linear",
+        fill: "both",
+      })];
+    });
+    const finish = () => { if (reduced.matches) animations.forEach(animation => animation.finish()); };
+    reduced.addEventListener("change", finish);
+    return () => {
+      reduced.removeEventListener("change", finish);
+      animations.forEach(animation => animation.cancel());
+    };
+  }, [phase]);
+
   useEffect(() => {
-    // Hold the landed letters for 1.2s. Unlock after the last return ripple settles.
+    // Let the fall land, then unlock after the last orbit eases to rest.
     if (phase !== "fallen" && phase !== "returning") return;
     const timer = window.setTimeout(
       () => setPhase(phase === "fallen" ? "returning" : "voice"),
-      phase === "fallen" ? 1900 : 1440,
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : phase === "fallen" ? 1900 : RETURN_DURATION + RETURN_STAGGER + 40,
     );
     return () => window.clearTimeout(timer);
   }, [phase]);
@@ -300,7 +354,6 @@ export default function SignatureWave() {
               "--drop-y": `${(letter.restY - letter.y) * 100}cqh`,
               "--angle": `${letter.rotation}deg`,
               "--out-delay": `${Math.min(distance * 95, 160)}ms`,
-              "--return-delay": `${letter.x * 240 + letter.spread * 40}ms`,
               "--fall-time": `${380 + (1 - letter.y - offsetY) * 320}ms`,
             } as CSSProperties}>{letter.glyph}</span>
           );
