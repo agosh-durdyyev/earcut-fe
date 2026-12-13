@@ -986,11 +986,11 @@
         <div class="port">Anthropic API</div>
         <span class="step-badge">·</span>
       </div>
-      <div class="node" data-role="compute" data-id="veo" data-src="earcut-be/blob/d0f2c35/src/aishots.ts:14-17" style="left: 52%; top: 8%;">
+      <div class="node" data-role="compute" data-id="veo" data-src="earcut-be/blob/2864ef2/src/aishots.ts:17-20" style="left: 52%; top: 8%;">
         <div class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
-        <div class="label">Veo 3.1 Fast</div>
-        <div class="tech">via fal · 9:16 · 4 s shots</div>
-        <div class="port">fal-ai/veo3.1/fast</div>
+        <div class="label">Higgsfield</div>
+        <div class="tech">Seedance 2.5 · 9:16 · 5 s · Veo fallback</div>
+        <div class="port">bytedance/seedance-2.5</div>
         <span class="step-badge">·</span>
       </div>
       <div class="node" data-role="ext" data-id="lyrics" data-src="earcut-be/blob/d0f2c35/src/lyrics.ts:18-50" style="left: 78%; top: 8%;">
@@ -1207,7 +1207,7 @@ rights: true`,
   },
   make_videos: {
     name: "Make videos (POST /plan)",
-    note: "Claude writes; Veo shoots; Earcut cuts every video on the beat as a VideoSpec.",
+    note: "Claude writes; Higgsfield shoots; Earcut cuts every video on the beat as a VideoSpec.",
     steps: [
       {
         from:"user",
@@ -1241,13 +1241,13 @@ output: { hooks[], shots[{ line, prompt }] }`,
         to:"veo",
         color:"--c-compute",
         title:"Generate AI shots, once per song",
-        route:"fal.subscribe",
-        desc:"Veo 3.1 Fast renders 4 vertical shots of 4 s from the shot list, about $1.60 per song, reused by every video of the song.",
-        payload:`fal.subscribe("fal-ai/veo3.1/fast", {
-    prompt, aspect_ratio: "9:16", duration: "4s"
+        route:"higgsfield.subscribe",
+        desc:"Higgsfield (Seedance 2.5) renders vertical 5 s shots from the shot list, reused by every video of the song. If Higgsfield fails, Veo 3.1 Fast via fal takes over.",
+        payload:`higgsfield.subscribe("bytedance/seedance-2.5/text-to-video", {
+    prompt, aspect_ratio: "9:16", duration: 5, resolution: "720p"
 })`,
         chips:["~$1.60 / song","4 × 4 s"],
-        src:"earcut-be/blob/d0f2c35/src/aishots.ts:120-135"
+        src:"earcut-be/blob/2864ef2/src/aishots.ts:67-99"
       },
       {
         from:"api",
